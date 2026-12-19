@@ -5,143 +5,174 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ROXX | Contact</title>
+    <title>CONTACT | ROXX</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/contact.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
 
-<!-- =========================
-     NAVBAR
-========================= -->
+    <main class="contact-page">
 
-<header class="navbar">
+        <section class="contact-hero">
 
-    <a href="/" class="logo">ROXX</a>
+            <div class="contact-eyebrow">
+                ROXX / CUSTOMER SUPPORT
+            </div>
 
-    <nav>
-        <a href="/">HOME</a>
-        <a href="/products">SHOP</a>
-        <a href="/about">ABOUT</a>
-        <a href="/contact">CONTACT</a>
-    </nav>
-
-   <a href="/cart" class="cart">
-    🛒 CART
-    {% if cart_count > 0 %}
-        ({{ cart_count }})
-    {% endif %}
-</a>
-</header>
-
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<main class="contact-page">
-
-    <p class="cart-label">GET IN TOUCH</p>
-
-    <h1>
-        CONTACT<br>
-        ROXX.
-    </h1>
-
-    {% if sent %}
-
-        <div class="contact-success">
-
-            <h2>MESSAGE SENT.</h2>
+            <h1>
+                LET'S<br>
+                TALK<span>.</span>
+            </h1>
 
             <p>
-                Thank you for contacting ROXX.
-                We will get back to you soon.
+                QUESTIONS, COLLABORATIONS OR JUST WANT TO SAY SOMETHING?
+                WE'RE LISTENING.
             </p>
 
-            <a href="/" class="checkout-btn">
-                BACK TO HOME
+        </section>
+
+
+        <section class="contact-content">
+
+            <div class="contact-information">
+
+                <span class="section-label">GET IN TOUCH</span>
+
+                <h2>
+                    WE'RE HERE<br>
+                    TO HELP.
+                </h2>
+
+                <p>
+                    For questions about your order, products, sizing,
+                    or anything ROXX related, send us a message.
+                </p>
+
+                <div class="contact-detail">
+                    <span>INSTAGRAM</span>
+                    <a href="https://www.instagram.com/roxx.eg/"
+                       target="_blank">
+                        @ROXX.EG ↗
+                    </a>
+                </div>
+
+                <div class="contact-detail">
+                    <span>TIKTOK</span>
+                    <a href="https://www.tiktok.com/@roxx.eg"
+                       target="_blank">
+                        @ROXX.EG ↗
+                    </a>
+                </div>
+
+                <div class="contact-note">
+                    ROXX — INDEPENDENT STREETWEAR.
+                </div>
+
+            </div>
+
+
+            <div class="contact-form-wrapper">
+
+                {% if sent %}
+
+                    <div class="contact-success">
+                        <span>MESSAGE RECEIVED</span>
+                        <h2>THANK YOU.</h2>
+                        <p>
+                            Your message has been received.
+                            We'll get back to you as soon as possible.
+                        </p>
+
+                        <a href="{{ url_for('home') }}">
+                            BACK TO SHOP →
+                        </a>
+                    </div>
+
+                {% else %}
+
+                    <div class="form-heading">
+                        <span class="section-label">SEND A MESSAGE</span>
+                        <h2>DROP US A LINE.</h2>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('contact') }}"
+                          class="contact-form">
+
+                        <div class="form-group">
+                            <label for="name">YOUR NAME</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">YOUR MESSAGE</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Tell us what's on your mind..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-submit">
+                            SEND MESSAGE
+                            <span>↗</span>
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <footer class="contact-footer">
+
+            <a href="{{ url_for('home') }}" class="footer-logo">
+                ROXX
             </a>
 
-        </div>
+            <div class="footer-right">
 
-    {% else %}
+                <a href="{{ url_for('home') }}">
+                    BACK TO SHOP
+                </a>
 
-        <p class="contact-text">
-            Have a question about our products or your order?
-            Send us a message and we will get back to you.
-        </p>
+                <span>© ROXX 2026</span>
 
+            </div>
 
-        <form class="contact-form"
-              method="POST"
-              action="/contact">
+        </footer>
 
-            <label for="name">NAME</label>
-
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Your name"
-                required
-            >
-
-
-            <label for="email">EMAIL</label>
-
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Your email"
-                required
-            >
-
-
-            <label for="message">MESSAGE</label>
-
-            <textarea
-                id="message"
-                name="message"
-                rows="6"
-                placeholder="Write your message"
-                required
-            ></textarea>
-
-
-            <button type="submit" class="checkout-btn">
-                SEND MESSAGE
-            </button>
-
-        </form>
-
-    {% endif %}
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <div class="footer-logo">
-        ROXX
-    </div>
-
-    <p>
-        MODERN CLOTHING FOR EVERYDAY LIFE.
-    </p>
-
-    <small>
-        © 2026 ROXX. ALL RIGHTS RESERVED.
-    </small>
-
-</footer>
+    </main>
 
 </body>
 </html>

@@ -1,0 +1,319 @@
+
+/* ROXX Admin - base layout */
+
+.admin-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080808;
+    color: #fff;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 240px;
+    padding: 28px 18px;
+    box-sizing: border-box;
+    background: #0d0d0d;
+    border-right: 1px solid #252525;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.admin-brand {
+    padding: 4px 12px 30px;
+}
+
+.admin-brand span {
+    display: block;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.admin-brand small {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION */
+
+.admin-navigation {
+    display: grid;
+    gap: 6px;
+}
+
+.admin-navigation .nav-item,
+.admin-sidebar-bottom a {
+    display: block;
+    padding: 12px;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.admin-navigation .nav-item:hover,
+.admin-sidebar-bottom a:hover {
+    color: #fff;
+    background: #202020;
+}
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+}
+
+/* MAIN CONTENT */
+
+.admin-main {
+    margin-left: 240px;
+    min-height: 100vh;
+}
+
+.admin-header {
+    min-height: 105px;
+    padding: 24px 34px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #252525;
+}
+
+.admin-header-label {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.admin-header h1 {
+    margin: 7px 0 0;
+    color: #fff;
+    font-size: 25px;
+}
+
+.admin-header-right {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.admin-content {
+    padding: 30px 34px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .admin-sidebar {
+        width: 190px;
+        padding: 18px 12px;
+    }
+
+    .admin-brand {
+        padding: 4px 8px 25px;
+    }
+
+    .admin-brand span {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .admin-brand small {
+        display: block;
+    }
+
+    .admin-navigation .nav-item,
+    .admin-sidebar-bottom a {
+        display: block;
+        padding: 12px;
+        font-size: 13px;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .admin-main {
+        margin-left: 190px;
+    }
+
+    .admin-header {
+        padding: 20px 16px;
+    }
+
+    .admin-content {
+        padding: 20px 14px;
+    }
+
+    .admin-header-right {
+        display: none;
+    }
+}
+
+/* ROXX GLOBAL LIVE VIEW */
+
+.global-orders-section {
+    background: #f4f5f5;
+    border: 1px solid #e8eaea;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    color: #171717;
+    overflow: hidden;
+}
+
+.global-orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.global-orders-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777;
+}
+
+.global-orders-header h2 {
+    font-size: 25px;
+    margin: 7px 0;
+    color: #171717;
+}
+
+.global-live-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.live-indicator {
+    width: 8px;
+    height: 8px;
+    background: #20b58a;
+    border-radius: 50%;
+    animation: globePulse 1.5s infinite;
+}
+
+.globe-legend {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.globe-legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.legend-orders,
+.legend-visitors {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-orders {
+    background: #9364d9;
+}
+
+.legend-visitors {
+    background: #35c6c5;
+}
+
+.global-globe-container {
+    width: 100%;
+    height: 460px;
+    position: relative;
+    margin-top: 10px;
+}
+
+#roxx-global-globe {
+    width: 100%;
+    height: 100%;
+}
+
+.global-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.global-stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 90px;
+}
+
+.global-stat-card span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.global-stat-card strong {
+    font-size: 25px;
+    color: #171717;
+}
+
+.globe-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid #e1e1e1;
+    padding-top: 16px;
+    margin-top: 20px;
+    font-size: 11px;
+    color: #888;
+}
+
+.roxx-order-marker {
+    width: 12px;
+    height: 12px;
+    background: #9364d9;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #9364d9;
+}
+
+@keyframes globePulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+/* GLOBAL VIEW MOBILE */
+
+@media (max-width: 768px) {
+
+    .global-globe-container {
+        height: 320px;
+    }
+
+    .global-orders-section {
+        padding: 17px;
+    }
+
+    .global-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

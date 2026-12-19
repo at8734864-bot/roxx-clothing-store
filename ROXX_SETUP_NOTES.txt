@@ -1,0 +1,11 @@
+ROXX STORE UPDATE
+
+1. Configure SECRET_KEY and DATABASE_URL in your hosting environment.
+2. The application creates the new store_settings table automatically. Existing product, variant, customer, order, and payment tables are retained.
+3. Add products and sizes/stock from Admin > Products. Products without active in-stock variants cannot be added to cart.
+4. Open Admin > Settings and enter the ROXX InstaPay account name and InstaPay address/number. Upload the intro background image there.
+5. Checkout accepts InstaPay transfer proof images (JPG, JPEG, PNG, WEBP). Orders and payments start as pending; verify/reject them under Admin > Payments.
+6. Free shipping is applied to InstaPay orders.
+7. Uploads are stored under static/uploads and static/images/settings. On serverless hosting (including Vercel), configure persistent object storage or a mounted persistent volume before relying on uploaded images; ephemeral local files may be lost on redeploy.
+8. No Shopify credentials are required for the new storefront, cart, or checkout flow. Legacy Shopify helper code remains in app.py for now but is no longer called by customer-facing routes.
+9. Do not commit .env. Use .env.example as a variable-name reference only.

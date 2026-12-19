@@ -4,535 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-    <meta name="description" content="ROXX — Shop the collection.">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <title>ROXX — SHOP</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <title>ROXX — Official</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/intro.css') }}">
 </head>
 
-<body class="roxx-home">
+<body>
 
-<!-- ROXX VIDEO INTRO -->
+    <main class="intro">
 
-<div class="roxx-intro" id="roxxIntro">
-
-    <video
-    class="roxx-intro-video"
-    autoplay
-    muted
-    playsinline
-    webkit-playsinline
-    preload="auto"
->
-        <source src="{{ url_for('static', filename='videos/intro.mp4') }}" type="video/mp4">
-    </video>
-
-    <div class="roxx-intro-content">
-
-        <h1 class="roxx-intro-logo">ROXX</h1>
-
-        <button class="roxx-enter-btn" id="roxxEnter">
-            ENTER
-        </button>
-
-    </div>
-
-</div>
-   
-<!-- ANNOUNCEMENT BAR -->
-
-<div class="announcement-bar">
-
-    <div class="announcement-track">
-
-        <span>FREE SHIPPING ON ORDERS ABOVE 3,000 EGP</span>
-        <span>✳</span>
-        <span>ROXX ORIGINALS™</span>
-        <span>✳</span>
-        <span>FREE SHIPPING ON ORDERS ABOVE 3,000 EGP</span>
-        <span>✳</span>
-
-        <span>FREE SHIPPING ON ORDERS ABOVE 3,000 EGP</span>
-        <span>✳</span>
-        <span>ROXX ORIGINALS™</span>
-        <span>✳</span>
-        <span>FREE SHIPPING ON ORDERS ABOVE 3,000 EGP</span>
-        <span>✳</span>
-
-    </div>
-
+        <!-- BACKGROUND -->
+        <div
+    class="intro-background"
+    style="--intro-background-image: url('{{ url_for('static', filename=intro_background) }}');">
 </div>
 
+        <!-- MAIN CONTENT -->
+        <div class="intro-content">
 
+            <!-- ANIMATED LOGO -->
+            <div class="logo-container">
 
-    <!-- HEADER -->
+                <iframe
+                    src="{{ url_for('static', filename='roxx-3d-logo.html') }}"
+                    title="ROXX 3D Logo">
+                </iframe>
 
-    <header class="roxx-header">
+            </div>
 
-        <div class="roxx-header-left">
+            <!-- NAVIGATION -->
+            <nav class="intro-navigation">
 
-            <button
-                class="roxx-menu-button"
-                id="menuToggle"
-                type="button"
-                aria-label="Open menu"
-                aria-expanded="false"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+                <a href="/shop">SHOP</a>
+
+                <a href="/products">NEW COLLECTION</a>
+
+                <a href="/about">ABOUT</a>
+
+                <a href="/contact">CONNECT</a>
+
+            </nav>
 
         </div>
 
-<a href="{{ url_for('home') }}" class="roxx-logo roxx-3d-logo">
-    <iframe
-        src="{{ url_for('static', filename='roxx-3d-logo.html') }}"
-        title="ROXX 3D Logo">
-    </iframe>
-</a>
+        <!-- SOCIAL MEDIA -->
+        <div class="intro-social">
 
-        <div class="roxx-header-right">
+            <!-- TIKTOK -->
+            <a href="https://www.tiktok.com/@roxx.eg?is_from_webapp=1&sender_device=pc"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="TikTok">
 
-            <button
-                class="roxx-search-button"
-                id="searchToggle"
-                type="button"
-                aria-label="Search"
-            >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                    <path d="M16 16L21 21"></path>
-                </svg>
-            </button>
-
-            <a
-                href="{{ url_for('cart') }}"
-                class="roxx-cart-button"
-                aria-label="Shopping cart"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 4H5L7.5 16H18.5L21 7H6"></path>
-                    <circle cx="9" cy="20" r="1"></circle>
-                    <circle cx="18" cy="20" r="1"></circle>
+                    <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.5v8.1a6.1 6.1 0 1 1-5.3-6.1v3.3a2.9 2.9 0 1 0 2 2.8V2.5h3.3a6.7 6.7 0 0 0 4.2 4.7v0z"/>
                 </svg>
 
-                <span>{{ cart_count }}</span>
+            </a>
+
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/roxx.eg/?utm_source=ig_web_button_share_sheet"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"/>
+                </svg>
+
             </a>
 
         </div>
 
-    </header>
+        <!-- FOOTER -->
+        <div class="intro-footer">
 
+            <span>ROXX®</span>
 
-    <!-- MENU PANEL -->
+            <span>INDEPENDENT STREETWEAR</span>
 
-    <!-- MENU OVERLAY -->
-<div class="roxx-menu-overlay" id="menuOverlay"></div>
+            <span>EST. 2025</span>
 
-<!-- MENU PANEL -->
-<aside class="roxx-menu-panel" id="menuPanel" aria-hidden="true">
-
-    <div class="roxx-menu-top">
-        <span>ROXX MENU</span>
-
-        <button type="button" id="menuClose" aria-label="Close menu">
-            ✕
-        </button>
-    </div>
-
-    <nav class="roxx-menu-nav">
-
-        <a href="{{ url_for('products_page') }}" class="menu-main-link">
-            SHOP ALL
-        </a>
-
-        <div class="roxx-menu-category">
-            <span>COLLECTION</span>
-
-            <a href="{{ url_for('products_page') }}">T-SHIRTS</a>
-            <a href="{{ url_for('products_page') }}">HOODIES</a>
-            <a href="{{ url_for('products_page') }}">SWEATSHIRTS</a>
-            <a href="{{ url_for('products_page') }}">JACKETS</a>
-            <a href="{{ url_for('products_page') }}">PANTS</a>
-            <a href="{{ url_for('products_page') }}">ACCESSORIES</a>
         </div>
-
-        <div class="roxx-menu-bottom-links">
-            <a href="{{ url_for('about') }}">ABOUT ROXX</a>
-            <a href="{{ url_for('contact') }}">CONTACT</a>
-        </div>
-
-    </nav>
-
-    <div class="roxx-menu-footer">
-        <span>ROXX — FUTURE LAB</span>
-        <span>© 2026</span>
-    </div>
-
-</aside>
-    <!-- SEARCH PANEL -->
-
-    <div class="roxx-search-panel" id="searchPanel" aria-hidden="true">
-
-        <form action="{{ url_for('products_page') }}" method="get">
-
-            <input
-                type="search"
-                name="search"
-                placeholder="SEARCH PRODUCTS"
-                aria-label="Search products"
-            >
-
-            <button type="submit" aria-label="Submit search">
-                ↗
-            </button>
-
-        </form>
-
-    </div>
-
-
-    <!-- SHOP -->
-        <section class="roxx-shop-products">
-
-            {% for product in products %}
-
-           <a
-    href="{{ url_for('product_page', product_id=product.id) }}"
-    class="roxx-shop-product"
->
-
-    <div class="roxx-shop-product-image">
-
-        <img
-            src="{{ url_for('static', filename='images/' + product.image) }}"
-            alt="{{ product.name }}"
-            loading="lazy"
-        >
-
-        <span class="product-view">VIEW PRODUCT ↗</span>
-
-    </div>
-
-    <div class="roxx-shop-product-info">
-
-        
-           
-        </span>
-
-        <h2>{{ product.name }}</h2>
-
-        <span class="product-price">
-            EGP {{ '%.0f'|format(product.price) }}
-        </span>
-
-    </div>
-
-</a>
-            {% else %}
-
-            <p class="no-products">
-                NO PRODUCTS AVAILABLE.
-            </p>
-
-            {% endfor %}
-
-        </section>
 
     </main>
 
-
-    <!-- FOOTER -->
-
-    <footer class="roxx-footer">
-
-        <a href="{{ url_for('home') }}" class="footer-logo">
-            ROXX
-        </a>
-
-        <div>
-            <a href="{{ url_for('about') }}">ABOUT</a>
-            <a href="{{ url_for('contact') }}">CONTACT</a>
-        </div>
-
-        <small>© 2026 ROXX. ALL RIGHTS RESERVED.</small>
-<div class="roxx-socials">
-
-    <a href="https://www.instagram.com/roxx.eg/"
-       target="_blank"
-       aria-label="Instagram">
-
-        <i class="fa-brands fa-instagram"></i>
-
-    </a>
-
-    <a href="https://www.tiktok.com/roxx.eg"
-       target="_blank"
-       aria-label="TikTok">
-
-        <i class="fa-brands fa-tiktok"></i>
-
-    </a>
-
-</div>
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        // INTRO
-
-     // CINEMATIC INTRO
-
-// ROXX AUTO INTRO
-
-// ROXX AUTO INTRO
-
-const intro = document.getElementById("roxxIntro");
-const video = intro?.querySelector(".roxx-intro-video");
-const enterBtn = document.getElementById("roxxEnter");
-
-if (intro && video) {
-
-    document.body.classList.add("intro-active");
-
-   video.addEventListener("ended", () => {
-    if (enterBtn) {
-        enterBtn.style.display = "inline-block";
-    }
-});
-// Force video autoplay on mobile
-video.muted = true;
-video.playsInline = true;
-
-const playPromise = video.play();
-
-if (playPromise !== undefined) {
-    playPromise.catch(error => {
-        console.log("Video autoplay failed:", error);
-    });
-}
-    
-
-    // Enter the shop
-    function enterShop() {
-
-        intro.classList.add("hidden");
-        document.body.classList.remove("intro-active");
-        document.body.classList.add("shop-entered");
-
-        setTimeout(() => {
-            intro.style.display = "none";
-        }, 800);
-
-    }
-
-    if (enterBtn) {
-        enterBtn.addEventListener("click", enterShop);
-    }
-
-}
-
-        // MENU
-
-        // MENU
-
-const menuToggle = document.getElementById("menuToggle");
-const menuPanel = document.getElementById("menuPanel");
-const menuOverlay = document.getElementById("menuOverlay");
-const menuClose = document.getElementById("menuClose");
-
-function openMenu() {
-    menuPanel.classList.add("active");
-    menuOverlay.classList.add("active");
-    menuToggle.classList.add("active");
-
-    document.body.classList.add("menu-open");
-
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuPanel.setAttribute("aria-hidden", "false");
-}
-
-function closeMenu() {
-    menuPanel.classList.remove("active");
-    menuOverlay.classList.remove("active");
-    menuToggle.classList.remove("active");
-
-    document.body.classList.remove("menu-open");
-
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuPanel.setAttribute("aria-hidden", "true");
-}
-
-menuToggle.addEventListener("click", openMenu);
-menuClose.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
-
-        // SEARCH
-
-        const searchToggle = document.getElementById("searchToggle");
-        const searchPanel = document.getElementById("searchPanel");
-
-        searchToggle.addEventListener("click", () => {
-
-            const isOpen = searchPanel.classList.toggle("active");
-
-            searchPanel.setAttribute("aria-hidden", !isOpen);
-
-            if (isOpen) {
-                searchPanel.querySelector("input").focus();
-            }
-
-        });
-
-
-        // ESCAPE
-
-        
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-        closeMenu();
-
-        searchPanel.classList.remove("active");
-        searchPanel.setAttribute("aria-hidden", "true");
-    }
-
-});
-
-// PRODUCT SCROLL REVEAL
-
-const productCards = document.querySelectorAll(".roxx-shop-product");
-
-if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("reveal-visible");
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.12
-    });
-
-    productCards.forEach(card => {
-
-        card.classList.add("reveal-pending");
-
-        observer.observe(card);
-
-    });
-
-}
-// ROXX CUSTOM CURSOR
-
-const cursor = document.querySelector(".roxx-cursor");
-const cursorRing = document.querySelector(".roxx-cursor-ring");
-
-if (cursor && cursorRing) {
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-
-    document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        cursor.style.left = mouseX + "px";
-        cursor.style.top = mouseY + "px";
-    });
-
-    function animateCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-
-        cursorRing.style.left = ringX + "px";
-        cursorRing.style.top = ringY + "px";
-
-        requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-
-    document.querySelectorAll("a, button, input").forEach((element) => {
-        element.addEventListener("mouseenter", () => {
-            cursorRing.classList.add("hover");
-        });
-
-        element.addEventListener("mouseleave", () => {
-            cursorRing.classList.remove("hover");
-        });
-    });
-}
-</script>
-<!-- ROXX CUSTOM CURSOR -->
-<div class="roxx-cursor"></div>
-<div class="roxx-cursor-ring"></div>
-<div id="roxx-starfield"></div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const starfield = document.getElementById("roxx-starfield");
-
-    if (!starfield) return;
-
-    const STAR_COUNT = 100;
-
-    function createStar() {
-
-        const star = document.createElement("span");
-
-        star.className = "roxx-star";
-
-        const x = (Math.random() - 0.5) * window.innerWidth * 2;
-        const y = (Math.random() - 0.5) * window.innerHeight * 2;
-
-        star.style.setProperty("--star-x", x + "px");
-        star.style.setProperty("--star-y", y + "px");
-
-        star.style.animationDuration =
-            (Math.random() * 4 + 3) + "s";
-
-        star.style.animationDelay =
-            (Math.random() * 5) + "s";
-
-        const size = Math.random() * 2 + 1;
-
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-
-        starfield.appendChild(star);
-    }
-
-    for (let i = 0; i < STAR_COUNT; i++) {
-        createStar();
-    }
-
-});
-</script>
 </body>
-
 </html>

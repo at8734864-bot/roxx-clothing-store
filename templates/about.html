@@ -2,255 +2,184 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>ROXX | About</title>
+    <title>ABOUT | ROXX</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/about.css') }}">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
 </head>
-
 
 <body>
 
+    <main class="about-page">
 
-<!-- =========================
-     NAVBAR
-========================= -->
+        <!-- HERO -->
+        <section class="about-hero">
 
-<header class="navbar">
+            <div class="about-label">
+                ROXX / ABOUT THE BRAND
+            </div>
 
-    <a href="/" class="logo">
-        ROXX
-    </a>
+            <div class="about-hero-content">
+                <p class="hero-small">THIS IS MORE THAN CLOTHING.</p>
 
-    <nav>
+                <h1>
+                    NOT MADE<br>
+                    TO FIT IN<span>.</span>
+                </h1>
 
-        <a href="/">
-            HOME
-        </a>
+                <p class="hero-description">
+                    A different perspective. A different identity.
+                    A world built around individuality.
+                </p>
+            </div>
 
-        <a href="/products">
-            SHOP
-        </a>
+            <div class="hero-bottom">
+                <span>INDEPENDENT STREETWEAR</span>
+                <span>EST. ROXX</span>
+            </div>
 
-        <a href="/about">
-            ABOUT
-        </a>
-
-        <a href="/contact">
-            CONTACT
-        </a>
-
-    </nav>
-
-    <a href="/cart" class="cart">
-
-        🛒 CART
-
-        {% if cart_count > 0 %}
-            ({{ cart_count }})
-        {% endif %}
-
-    </a>
-
-</header>
+        </section>
 
 
-<!-- =========================
-     ABOUT HERO
-========================= -->
+        <!-- BRAND STORY -->
+        <section class="brand-story">
 
-<main class="about-page">
+            <div class="section-index">01 / THE IDEA</div>
 
+            <div class="story-content">
 
-    <section class="about-hero">
+                <h2>
+                    WE DON'T<br>
+                    FOLLOW THE<br>
+                    <span>FRAMEWORK.</span>
+                </h2>
 
-        <div class="about-top">
+                <div class="story-text">
+                    <p>
+                        ROXX is an independent streetwear brand built
+                        around self-expression, individuality and a
+                        different way of seeing things.
+                    </p>
 
-            <p>
-                ROXX / ABOUT
-            </p>
+                    <p>
+                        We believe clothing is more than something
+                        you wear. It's part of your identity, your
+                        attitude and the way you present yourself
+                        to the world.
+                    </p>
 
-            <span>
-                EST. 2026
-            </span>
+                    <p>
+                        No rules to follow. No need to blend in.
+                        Just your own identity.
+                    </p>
+                </div>
 
-        </div>
+            </div>
 
-
-        <h1>
-            DEFINE<br>
-            YOUR STYLE.
-        </h1>
-
-
-        <div class="about-intro">
-
-            <p>
-                ROXX is a modern clothing brand
-                built around individuality,
-                comfort, and everyday style.
-            </p>
-
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- =========================
-         BRAND STORY
-    ========================= -->
+        <!-- MANIFESTO -->
+        <section class="about-manifesto">
 
-    <section class="about-story">
-
-
-        <div class="about-story-number">
-            01
-        </div>
-
-
-        <div class="about-story-content">
-
-            <p class="about-label">
-                OUR PHILOSOPHY
-            </p>
+            <div class="section-index">02 / OUR MINDSET</div>
 
             <h2>
-                SIMPLE.<br>
-                BOLD.<br>
-                YOURS.
+                DIFFERENT<br>
+                BY <span>NATURE.</span>
             </h2>
 
             <p>
-                We believe clothing should feel
-                natural and look effortless.
-                That's why ROXX focuses on clean
-                designs that can become part of
-                your everyday wardrobe.
+                WE CREATE OUR OWN SPACE.<br>
+                WE DEFINE OUR OWN IDENTITY.<br>
+                WE MOVE DIFFERENT.
             </p>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- =========================
-         WHAT WE DO
-    ========================= -->
+        <!-- BRAND VALUES -->
+        <section class="brand-values">
 
-    <section class="about-values">
+            <div class="section-index">03 / WHAT DEFINES US</div>
 
+            <div class="values-grid">
 
-        <div class="about-value">
+                <div class="value-card">
+                    <span>01</span>
+                    <h3>IDENTITY</h3>
+                    <p>
+                        Wear what represents you.
+                        Never lose your individuality.
+                    </p>
+                </div>
 
-            <span>
-                01
-            </span>
+                <div class="value-card">
+                    <span>02</span>
+                    <h3>DESIGN</h3>
+                    <p>
+                        Strong visual direction.
+                        Details that make a statement.
+                    </p>
+                </div>
 
-            <h3>
-                EVERYDAY
-            </h3>
+                <div class="value-card">
+                    <span>03</span>
+                    <h3>CULTURE</h3>
+                    <p>
+                        Inspired by street culture.
+                        Made for those who move differently.
+                    </p>
+                </div>
 
-            <p>
-                Pieces designed to fit naturally
-                into everyday life.
-            </p>
+            </div>
 
-        </div>
-
-
-        <div class="about-value">
-
-            <span>
-                02
-            </span>
-
-            <h3>
-                STREET
-            </h3>
-
-            <p>
-                Modern streetwear influences
-                with a clean visual identity.
-            </p>
-
-        </div>
+        </section>
 
 
-        <div class="about-value">
+        <!-- FINAL CTA -->
+        <section class="about-final">
 
-            <span>
-                03
-            </span>
+            <p>WELCOME TO OUR WORLD</p>
 
-            <h3>
-                ESSENTIAL
-            </h3>
+            <h2>
+                THIS IS<br>
+                <span>ROXX.</span>
+            </h2>
 
-            <p>
-                Simple pieces that stay relevant
-                beyond a single season.
-            </p>
+            <a href="{{ url_for('home') }}" class="about-shop-btn">
+                EXPLORE THE COLLECTION
+                <span>↗</span>
+            </a>
 
-        </div>
-
-
-    </section>
+        </section>
 
 
-    <!-- =========================
-         FINAL STATEMENT
-    ========================= -->
+        <!-- FOOTER -->
+        <footer class="about-footer">
 
-    <section class="about-final">
+            <a href="{{ url_for('home') }}">ROXX</a>
 
-        <p>
-            ROXX / 2026
-        </p>
+            <div class="footer-links">
+                <a href="{{ url_for('home') }}">HOME</a>
+                <a href="{{ url_for('home') }}">SHOP</a>
+                <a href="{{ url_for('contact') }}">CONTACT</a>
+            </div>
 
-        <h2>
-            WEAR<br>
-            YOUR<br>
-            ATTITUDE.
-        </h2>
+            <span>© ROXX 2026</span>
 
-        <a href="/products">
-            EXPLORE THE COLLECTION →
-        </a>
+        </footer>
 
-    </section>
-
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <div class="footer-logo">
-        ROXX
-    </div>
-
-    <p>
-        MODERN CLOTHING FOR EVERYDAY LIFE.
-    </p>
-
-    <small>
-        © 2026 ROXX. ALL RIGHTS RESERVED.
-    </small>
-
-</footer>
-
+    </main>
 
 </body>
-
 </html>

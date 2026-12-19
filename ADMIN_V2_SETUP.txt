@@ -1,0 +1,28 @@
+ROXX STORE — ADMIN V2 UPDATE
+
+WHAT THIS UPDATE ADDS
+- Restyled admin panel with responsive dark monochrome layout.
+- Working navigation: Overview, Orders, Products, Categories, Inventory, Customers, Payments, Settings.
+- Order status updates from the Orders page.
+- Product creation/editing with multiple image uploads.
+- Product color/size variants with per-variant stock and optional SKU.
+- Category creation.
+- Payment review status controls.
+- Live order-location API and dashboard globe shell. The globe only plots orders that have real latitude/longitude values saved; it does not invent locations.
+- Product gallery table and order location columns.
+
+INSTALL / UPDATE
+1. Back up the current project folder first.
+2. Extract this ZIP over the project folder, allowing files to be replaced. Do NOT replace or delete your existing .env file.
+3. Install requirements:
+   python -m pip install -r requirements.txt
+4. Run the database migration once from the project folder:
+   python -m database.migrate_admin_v2
+5. Start the app as usual.
+
+IMPORTANT
+- Keep your existing .env and its private credentials. This ZIP intentionally does not contain .env.
+- Product uploads currently save under static/images/products. This is suitable for local development, but Vercel's filesystem is temporary. Before production deployment on Vercel, connect persistent object storage for uploaded product images.
+- The globe displays only genuine coordinates stored on an order (latitude/longitude). The current checkout flow has not yet been migrated to collect worldwide country/coordinates, and this update does not guess coordinates from city names.
+- The existing storefront still has its original Shopify-based product/cart/checkout integration. This update builds out the separate database-backed admin area; it does not yet complete the full storefront migration away from Shopify.
+- The existing ROXX logo file and storefront CSS/assets are retained unchanged.

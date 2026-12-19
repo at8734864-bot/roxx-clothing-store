@@ -1,0 +1,2414 @@
+/* ==================================================
+   ROXX SHOP — BLACK & WHITE EXPERIENCE
+================================================== */
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #999999;
+    --border: rgba(255,255,255,.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body.drawer-open {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+}
+
+
+/* =========================================
+   ROXX — 3D NEON STARFIELD
+========================================= */
+
+#roxx-starfield {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    perspective: 800px;
+}
+
+.roxx-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+
+    box-shadow:
+        0 0 5px #fff,
+        0 0 12px #fff,
+        0 0 22px rgba(255,255,255,.8);
+
+    animation: roxxStarTravel linear infinite;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+@keyframes roxxStarTravel {
+    0% {
+        transform: translate3d(0, 0, -900px) scale(.2);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate3d(var(--star-x), var(--star-y), 500px)
+            scale(3);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roxx-star {
+        animation: none;
+        display: none;
+    }
+}
+
+
+/* ==================================================
+   ANNOUNCEMENT BAR
+================================================== */
+
+.announcement-bar {
+    width: 100%;
+    height: 32px;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 20;
+}
+
+.announcement-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: announcementMove 25s linear infinite;
+}
+
+.announcement-track span {
+    flex-shrink: 0;
+    padding: 0 55px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+@keyframes announcementMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.site-header {
+    width: 100%;
+    height: 90px;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    background: rgba(0,0,0,.88);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 15;
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+}
+
+.menu-button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+}
+
+.menu-button span {
+    display: block;
+    width: 23px;
+    height: 1px;
+    background: #fff;
+    transition: width .25s ease;
+}
+
+.menu-button span:nth-child(2) {
+    width: 16px;
+}
+
+.menu-button:hover span:nth-child(2) {
+    width: 23px;
+}
+
+.header-logo {
+    width: 100%;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo iframe {
+    width: 150px;
+    height: 75px;
+    border: none;
+    background: transparent;
+    pointer-events: none;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-actions svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .2s ease;
+}
+
+.icon-button:hover svg {
+    opacity: .55;
+}
+
+
+/* ==================================================
+   DRAWER BACKDROP
+================================================== */
+
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.72);
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+}
+
+.drawer-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==================================================
+   SIDE DRAWERS
+================================================== */
+
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(410px, 88%);
+    height: 100dvh;
+    background: #080808;
+    color: #fff;
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform .4s cubic-bezier(.77,0,.18,1);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333;
+}
+
+.side-drawer.active {
+    transform: translateX(0);
+}
+
+.bag-drawer {
+    left: auto;
+    right: 0;
+    transform: translateX(105%);
+    border-right: none;
+    border-left: 1px solid #333;
+}
+
+.bag-drawer.active {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    min-height: 85px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292929;
+}
+
+.drawer-header > span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.close-button {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+
+.close-button:hover {
+    opacity: .5;
+}
+
+.drawer-content {
+    padding: 35px 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.drawer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 38px;
+}
+
+.drawer-heading {
+    color: #777;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.drawer-group > a {
+    width: fit-content;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    transition: opacity .2s ease;
+}
+
+.drawer-group > a:hover {
+    opacity: .45;
+}
+
+.drawer-bottom-links {
+    padding-top: 25px;
+    border-top: 1px solid #292929;
+}
+
+.drawer-bottom-links > a {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.drawer-footer {
+    padding: 25px 30px;
+    border-top: 1px solid #292929;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.bag-content p {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+}
+
+.drawer-group .drawer-action {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 7px;
+}
+
+
+/* ==================================================
+   SEARCH OVERLAY
+================================================== */
+
+.search-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(245, 244, 244);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+}
+
+.search-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-box {
+    width: min(600px, 85%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.search-box > span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #999;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    color: #fff;
+    border: none;
+    border-bottom: 1px solid #555;
+    outline: none;
+    font-size: 25px;
+    font-family: inherit;
+}
+
+.search-box input::placeholder {
+    color: #555;
+}
+
+.search-box .close-button {
+    position: absolute;
+    right: 0;
+    top: -55px;
+}
+
+
+/* ==================================================
+   MAIN CONTENT
+================================================== */
+
+.shop-main {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==================================================
+   SHOP INTRO
+================================================== */
+
+.shop-intro {
+    padding: 35px 5% 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.shop-intro-top,
+.shop-intro-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-intro-top {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.shop-intro h1 {
+    font-size: clamp(65px, 12vw, 155px);
+    line-height: .95;
+    font-weight: 800;
+    letter-spacing: -9px;
+    margin: 35px 0;
+}
+
+.shop-intro-bottom {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.shop-intro-bottom p {
+    color: #999;
+}
+
+
+/* ==================================================
+   PRODUCTS
+================================================== */
+
+.products-section {
+    padding: 35px 5% 100px;
+}
+
+.products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.products-heading h2 {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.products-heading span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #999;
+}
+
+
+/* ==================================================
+   PRODUCTS GRID
+================================================== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 15px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image-link {
+    display: block;
+    width: 100%;
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #111;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.045);
+}
+
+.product-label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #555;
+}
+
+.product-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 13px;
+}
+
+.product-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1.5;
+}
+
+.product-name a:hover {
+    opacity: .55;
+}
+
+.product-price {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.no-search-results {
+    display: none;
+    text-align: center;
+    padding: 70px 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+
+/* ==================================================
+   EMPTY PRODUCTS
+================================================== */
+
+.empty-products {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.empty-products h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.empty-products p {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+    background: #000;
+    color: #fff;
+    padding: 40px 5% 25px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-logo {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.footer-top > span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    gap: 20px;
+}
+
+.footer-bottom > span {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: .5px;
+}
+
+
+/* ==================================================
+   SOCIAL ICONS
+================================================== */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.footer-socials a {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.footer-socials a:hover {
+    opacity: .55;
+    transform: translateY(-3px);
+}
+
+.footer-socials svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 1000px) {
+
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 650px) {
+
+    .announcement-bar {
+        height: 30px;
+    }
+
+    .announcement-track span {
+        font-size: 8px;
+        padding: 0 30px;
+    }
+
+    .site-header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .header-logo {
+        height: 65px;
+    }
+
+    .header-logo iframe {
+        width: 115px;
+        height: 65px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .icon-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-actions svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .shop-intro {
+        padding: 27px 5% 23px;
+    }
+
+    .shop-intro-top {
+        font-size: 8px;
+    }
+
+    .shop-intro h1 {
+        font-size: clamp(55px, 17vw, 90px);
+        letter-spacing: -5px;
+        margin: 35px 0;
+    }
+
+    .shop-intro-bottom {
+        font-size: 8px;
+        gap: 10px;
+    }
+
+    .shop-intro-bottom p {
+        max-width: 180px;
+    }
+
+    .products-section {
+        padding: 28px 4% 65px;
+    }
+
+    .products-heading {
+        margin-bottom: 17px;
+    }
+
+    .products-heading h2 {
+        font-size: 10px;
+    }
+
+    .products-heading span {
+        font-size: 8px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 9px;
+    }
+
+    .product-label {
+        left: 7px;
+        top: 7px;
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    .product-information {
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 10px;
+    }
+
+    .product-name,
+    .product-price {
+        font-size: 10px;
+    }
+
+    .footer-top {
+        padding-bottom: 25px;
+    }
+
+    .footer-logo {
+        font-size: 30px;
+    }
+
+    .footer-top > span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL MOBILE
+================================================== */
+
+@media (max-width: 380px) {
+
+    .shop-intro h1 {
+        font-size: 52px;
+        letter-spacing: -4px;
+    }
+
+    .drawer-content {
+        padding: 28px 23px;
+    }
+
+}
+/* =========================================
+   ROXX — PRODUCT CARDS FINAL
+========================================= */
+
+.product-card {
+    min-width: 0;
+}
+
+/* IMAGE AREA — NO FRAME */
+
+.product-image-link {
+    display: block;
+    width: 100%;
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* HOODIE IMAGE — 50% SIZE */
+
+.product-image img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 50%;
+    height: 50%;
+
+    padding: 0;
+    object-fit: contain;
+
+    display: block;
+
+    transform: translate(-50%, -50%);
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,255,255,.9))
+        drop-shadow(0 0 9px rgba(255,255,255,.55))
+        drop-shadow(0 0 17px rgba(255,255,255,.2));
+
+    transition: opacity .4s ease;
+}
+
+/* PRIMARY IMAGE */
+
+.product-image-primary {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* SECONDARY IMAGE */
+
+.product-image-secondary {
+    opacity: 0;
+    z-index: 2;
+}
+
+/* HOVER IMAGE SWITCH */
+
+.product-card:hover .product-image-secondary {
+    opacity: 1;
+}
+
+.product-card:hover .product-image-primary:has(~ .product-image-secondary) {
+    opacity: 0;
+}
+
+/* REMOVE OLD LABEL */
+
+.product-label {
+    display: none;
+}
+
+/* PRODUCT INFORMATION */
+
+.product-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+/* PRODUCT NAME */
+
+.product-name {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.product-name a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* PRICE */
+
+.product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 11px;
+    text-align: center;
+}
+
+.current-price {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.old-price {
+    color: #888;
+    font-size: 10px;
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .product-image img {
+        width: 50%;
+        height: 50%;
+    }
+
+    .product-information {
+        padding-top: 10px;
+        gap: 5px;
+    }
+
+    .product-name {
+        font-size: 10px;
+    }
+
+    .product-price,
+    .current-price {
+        font-size: 10px;
+    }
+
+    .old-price {
+        font-size: 9px;
+    }
+}
+
+/* PRODUCT IMAGES */
+
+.product-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 12px;
+    transition: opacity 0.4s ease;
+}
+
+/* PRIMARY IMAGE */
+
+.product-image-primary {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* SECONDARY IMAGE */
+
+.product-image-secondary {
+    opacity: 0;
+    z-index: 2;
+}
+
+/* HOVER IMAGE SWITCH */
+
+.product-card:hover .product-image-secondary {
+    opacity: 1;
+}
+
+.product-card:hover .product-image-primary:has(~ .product-image-secondary) {
+    opacity: 0;
+}
+
+/* IMAGE FRAME GLOW */
+
+.product-card:hover .product-image {
+    border-color: #fff;
+    box-shadow:
+        0 0 7px rgba(255, 255, 255, 0.65),
+        0 0 16px rgba(255, 255, 255, 0.2),
+        inset 0 0 7px rgba(255, 255, 255, 0.12);
+}
+
+/* REMOVE OLD IMAGE LABEL */
+
+.product-label {
+    display: none;
+}
+
+/* PRODUCT INFORMATION */
+
+.product-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+/* PRODUCT NAME */
+
+.product-name {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.product-name a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* CURRENT PRICE */
+
+.product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.current-price {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* OLD PRICE */
+
+.old-price {
+    color: #888;
+    font-size: 10px;
+    font-weight: 400;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .product-image {
+        aspect-ratio: 3 / 4;
+    }
+
+    .product-image img {
+        padding: 7px;
+    }
+
+    .product-information {
+        padding-top: 11px;
+        gap: 5px;
+    }
+
+    .product-name {
+        font-size: 10px;
+    }
+
+    .product-price,
+    .current-price {
+        font-size: 10px;
+    }
+
+    .old-price {
+        font-size: 9px;
+    }
+}
+/* =========================================
+   ROXX — FIX PRODUCT IMAGE POSITION
+========================================= */
+
+/* REMOVE ALL IMAGE FRAMES */
+
+.product-image {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: hidden;
+}
+
+/* CENTER AND RESIZE PRODUCT */
+
+.product-image img {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+
+    width: 50% !important;
+    height: 50% !important;
+
+    padding: 0 !important;
+    object-fit: contain !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,255,255,.9))
+        drop-shadow(0 0 9px rgba(255,255,255,.55))
+        drop-shadow(0 0 17px rgba(255,255,255,.2));
+
+    transition: opacity .4s ease !important;
+}
+
+/* KEEP IMAGE CENTERED ON HOVER */
+
+.product-card:hover .product-image img {
+    transform: translate(-50%, -50%) !important;
+}
+
+/* SECOND IMAGE */
+
+.product-image-secondary {
+    opacity: 0;
+    z-index: 2;
+}
+
+.product-card:hover .product-image-secondary {
+    opacity: 1;
+}
+
+.product-card:hover .product-image-primary:has(~ .product-image-secondary) {
+    opacity: 0;
+}
+
+/* NO HOVER FRAME */
+
+.product-card:hover .product-image {
+    border: none !important;
+    box-shadow: none !important;
+}
+/* =========================================
+   ROXX — PRODUCT SIZE & SPACING
+========================================= */
+
+.product-image {
+    aspect-ratio: 1 / 1 !important;
+}
+
+.product-image img {
+    width: 55% !important;
+    height: 55% !important;
+}
+
+.product-information {
+    padding-top: 2px !important;
+    gap: 5px !important;
+}
+
+.product-name {
+    margin-top: 0 !important;
+}
+
+.product-price {
+    margin-top: 0 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .product-image img {
+        width: 55% !important;
+        height: 55% !important;
+    }
+
+    .product-information {
+        padding-top: 2px !important;
+    }
+}
+/* ROXX — TEXT CLOSER TO VISIBLE HOODIE */
+
+.product-information {
+    position: relative;
+    z-index: 5;
+    margin-top: -65px !important;
+    padding-top: 0 !important;
+    gap: 5px !important;
+}
+
+.product-name,
+.product-price {
+    position: relative;
+    z-index: 5;
+}
+
+@media (max-width: 600px) {
+    .product-information {
+        margin-top: -45px !important;
+    }
+}
+/* =========================================
+   ROXX — SLIGHTLY BIGGER PRODUCT DISPLAY
+========================================= */
+
+/* HOODIE SIZE: +25% */
+
+.product-image img {
+    width: 69% !important;
+    height: 69% !important;
+}
+
+/* PRODUCT NAME */
+
+.product-name {
+    font-size: 13px !important;
+    letter-spacing: 1.1px !important;
+}
+
+/* CURRENT PRICE */
+
+.current-price {
+    font-size: 13px !important;
+}
+
+/* OLD PRICE */
+
+.old-price {
+    font-size: 12px !important;
+}
+
+/* PRICE SPACING */
+
+.product-price {
+    gap: 5px !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .product-image img {
+        width: 69% !important;
+        height: 69% !important;
+    }
+
+    .product-name {
+        font-size: 12px !important;
+    }
+
+    .current-price {
+        font-size: 12px !important;
+    }
+
+    .old-price {
+        font-size: 11px !important;
+    }
+}
+/* =========================================
+   ROXX — REFERENCE PRODUCT LAYOUT
+========================================= */
+
+/* CENTERED SHOP CONTENT */
+
+.products-section {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 35px 7% 100px !important;
+}
+
+/* PRODUCT GRID */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 30px !important;
+    row-gap: 55px !important;
+    width: 100%;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+    min-width: 0;
+    padding: 0 !important;
+}
+
+/* IMAGE AREA */
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1 !important;
+    position: relative;
+    overflow: visible;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* HOODIE SIZE AND POSITION */
+
+.product-image img {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 82% !important;
+    height: 82% !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    transform: translate(-50%, -50%) !important;
+
+    filter:
+        drop-shadow(0 0 2px rgba(255,255,255,.65))
+        drop-shadow(0 0 5px rgba(255,255,255,.25));
+
+    transition: opacity .35s ease !important;
+}
+
+/* HOVER */
+
+.product-card:hover .product-image img {
+    transform: translate(-50%, -50%) !important;
+}
+
+.product-image-secondary {
+    opacity: 0;
+    z-index: 2;
+}
+
+.product-card:hover .product-image-secondary {
+    opacity: 1;
+}
+
+.product-card:hover .product-image-primary:has(~ .product-image-secondary) {
+    opacity: 0;
+}
+
+/* PRODUCT TEXT */
+
+.product-information {
+    position: relative;
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px !important;
+    text-align: center;
+}
+
+.product-name {
+    width: 100%;
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    font-weight: 700;
+    text-align: center;
+}
+
+.product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.current-price {
+    font-size: 12px !important;
+}
+
+.old-price {
+    font-size: 10px !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .products-section {
+        padding-left: 5% !important;
+        padding-right: 5% !important;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 22px !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .products-section {
+        width: 100%;
+        padding: 25px 16px 65px !important;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px !important;
+        row-gap: 35px !important;
+    }
+
+    .product-image img {
+        width: 84% !important;
+        height: 84% !important;
+    }
+
+    .product-information {
+        padding-top: 7px !important;
+        gap: 5px !important;
+    }
+
+    .product-name {
+        font-size: 10px !important;
+    }
+
+    .current-price {
+        font-size: 10px !important;
+    }
+
+    .old-price {
+        font-size: 9px !important;
+    }
+}
+/* =========================================
+   ROXX — NEW SHOP EXPERIENCE
+========================================= */
+
+/* ANNOUNCEMENT BARS */
+
+.announcement-bar {
+    height: 23px !important;
+    border: none !important;
+    background: #000 !important;
+    overflow: hidden;
+}
+
+.announcement-track {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    animation: announcementMove 32s linear infinite !important;
+}
+
+.announcement-track span {
+    padding: 0 28px !important;
+    font-size: 8px !important;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.announcement-bar-two .announcement-track {
+    animation: announcementReverse 36s linear infinite !important;
+}
+
+@keyframes announcementReverse {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* HEADER */
+
+.site-header {
+    height: 100px !important;
+    border: none !important;
+    background: #000 !important;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.header-logo iframe {
+    pointer-events: none;
+}
+
+/* HEADER ICONS */
+
+.header-actions {
+    justify-content: flex-end;
+}
+
+/* MAIN NAVIGATION */
+
+.roxx-navigation {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    padding: 4px 20px 20px;
+    background: #000;
+    position: relative;
+    z-index: 10;
+}
+
+.nav-link {
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    transition: opacity .25s ease;
+}
+
+.nav-link:hover {
+    opacity: .5;
+}
+
+.nav-link.active {
+    opacity: .65;
+}
+
+/* HERO SECTION */
+
+.roxx-hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 20px 95px;
+}
+
+/* WINDOWS MEDIA PLAYER */
+
+.roxx-player {
+    width: min(560px, 90%);
+    aspect-ratio: 4 / 3;
+    background: #c4cbd7;
+    border: 1px solid #68758b;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 0 1px #fff,
+        0 8px 35px rgba(0,0,0,.5);
+    overflow: hidden;
+}
+
+/* PLAYER TITLE */
+
+.roxx-player-titlebar {
+    height: 27px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        180deg,
+        #4d91e5,
+        #1456ad 55%,
+        #174b91
+    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.roxx-player-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.player-icon {
+    font-size: 10px;
+}
+
+.roxx-player-window-buttons {
+    display: flex;
+    gap: 3px;
+}
+
+.roxx-player-window-buttons span {
+    width: 17px;
+    height: 16px;
+    background: linear-gradient(#e6f1ff, #7da9df);
+    border: 1px solid #315b91;
+    color: #102c50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+/* PLAYER MENU */
+
+.roxx-player-menu {
+    height: 22px;
+    flex-shrink: 0;
+    background: linear-gradient(#f4f4f4, #d9dce2);
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 0 8px;
+    color: #222;
+    font-size: 10px;
+}
+
+/* MEDIA SCREEN */
+
+.roxx-player-screen {
+    flex: 1;
+    min-height: 0;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+/* IMAGE OR VIDEO INSIDE SCREEN */
+
+.roxx-player-screen img,
+.roxx-player-screen video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.player-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+.player-placeholder span {
+    color: rgba(255,255,255,.08);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 8px;
+}
+
+/* STATUS BAR */
+
+.roxx-player-status {
+    height: 18px;
+    flex-shrink: 0;
+    background: linear-gradient(#e6eaf1, #c5cbd5);
+    border-top: 1px solid #858e9e;
+    color: #263b58;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+}
+
+/* PLAYER CONTROLS */
+
+.roxx-player-controls {
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    background: linear-gradient(
+        180deg,
+        #dbe7f5,
+        #9cb7d8 45%,
+        #648bbd
+    );
+}
+
+.player-control-main {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #83b4e8);
+    border: 1px solid #416c9d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #17416e;
+    font-size: 11px;
+}
+
+.player-control-small {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #8eafd2);
+    border: 1px solid #55789e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #173b60;
+    font-size: 8px;
+}
+
+.player-progress {
+    height: 5px;
+    flex: 1;
+    margin-left: 8px;
+    background: #536e8f;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.player-progress-fill {
+    width: 0;
+    height: 100%;
+    background: #fff;
+}
+
+.player-volume {
+    color: #183e68;
+    font-size: 17px;
+}
+
+/* PRODUCTS — CLEAN HEADING */
+
+.products-heading {
+    border: none !important;
+    margin-bottom: 30px !important;
+    padding-bottom: 0 !important;
+}
+
+.products-heading h2 {
+    letter-spacing: 2px;
+}
+
+/* REMOVE EXTRA INTRO BORDERS */
+
+.shop-intro {
+    border: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .announcement-bar {
+        height: 21px !important;
+    }
+
+    .announcement-track span {
+        font-size: 7px !important;
+        padding: 0 18px !important;
+    }
+
+    .site-header {
+        height: 78px !important;
+    }
+
+    .roxx-navigation {
+        gap: 22px;
+        padding: 0 10px 15px;
+    }
+
+    .nav-link {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .roxx-hero {
+        padding: 45px 12px 65px;
+    }
+
+    .roxx-player {
+        width: 94%;
+    }
+
+    .roxx-player-titlebar {
+        height: 23px;
+        font-size: 9px;
+    }
+
+    .roxx-player-menu {
+        height: 19px;
+        font-size: 9px;
+        gap: 12px;
+    }
+
+    .roxx-player-controls {
+        height: 34px;
+        gap: 5px;
+    }
+
+    .player-control-main {
+        width: 25px;
+        height: 25px;
+    }
+
+    .roxx-player-status {
+        height: 15px;
+    }
+
+    .products-heading {
+        margin-bottom: 22px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .announcement-track {
+        animation: none !important;
+    }
+}
+/* =========================================
+   ROXX — HEADER POLICIES & ACCOUNT
+========================================= */
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-left svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.header-policies {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    white-space: nowrap;
+}
+
+.header-policies a,
+.account-link {
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: opacity .2s ease;
+}
+
+.header-policies a:hover,
+.account-link:hover {
+    opacity: .5;
+}
+
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 12px;
+}
+
+.account-signup {
+    border: 1px solid rgba(255,255,255,.65);
+    padding: 10px 13px;
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.menu-button {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-button span {
+    width: 21px;
+    height: 1px;
+    background: #fff;
+    display: block;
+}
+
+/* =========================================
+   MOBILE MENU DRAWER
+========================================= */
+
+.menu-drawer {
+    left: 0;
+    right: auto;
+    transform: translateX(-105%);
+    border-right: 1px solid #292929;
+    border-left: none;
+}
+
+.menu-drawer.active {
+    transform: translateX(0);
+}
+
+.mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    margin: 22px 0 30px;
+}
+
+.mobile-menu-links a {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: opacity .2s ease;
+}
+
+.mobile-menu-links a:hover {
+    opacity: .5;
+}
+
+.policy-menu-links a {
+    font-size: 11px;
+    letter-spacing: .8px;
+}
+
+.mobile-menu-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,.12);
+    margin: 25px 0;
+}
+
+/* =========================================
+   FOOTER SUBSCRIBE
+========================================= */
+
+.site-footer {
+    border-top: none !important;
+}
+
+.footer-subscribe {
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 20px 0 55px;
+    text-align: center;
+}
+
+.footer-subscribe h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.footer-subscribe p {
+    margin-top: 13px;
+    color: #999;
+    font-size: 9px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.subscribe-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-top: 27px;
+    border-bottom: 1px solid rgba(255,255,255,.65);
+}
+
+.subscribe-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #151313;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.subscribe-form input::placeholder {
+    color: #777;
+}
+
+.subscribe-form button {
+    padding: 14px 5px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.subscribe-form button:hover {
+    opacity: .5;
+}
+
+/* REMOVE FOOTER DIVIDERS */
+
+.footer-top {
+    border-bottom: none !important;
+}
+
+.footer-bottom {
+    border-top: none !important;
+}
+
+/* =========================================
+   MOBILE HEADER
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header-policies,
+    .header-account {
+        display: none;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    .header-left {
+        gap: 4px;
+    }
+
+    .site-header {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .roxx-navigation {
+        display: none;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .header-left svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .footer-subscribe {
+        padding: 15px 0 40px;
+    }
+
+    .footer-subscribe h2 {
+        font-size: 16px;
+    }
+
+    .footer-subscribe p {
+        font-size: 8px;
+    }
+
+    .subscribe-form input {
+        font-size: 9px;
+    }
+
+    .subscribe-form button {
+        font-size: 8px;
+    }
+
+}
+/* ==================================================
+   ROXX — POLICY MODAL
+================================================== */
+
+body.policy-open {
+    overflow: hidden;
+}
+
+.policy-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, .82);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.policy-overlay.active {
+    display: flex;
+}
+
+.policy-modal {
+    position: relative;
+    width: min(680px, 100%);
+    max-height: min(80vh, 760px);
+    overflow-y: auto;
+    padding: 55px 50px 45px;
+    background: #080808;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 20px 80px rgba(0,0,0,.65);
+}
+
+.policy-close {
+    position: absolute;
+    top: 17px;
+    right: 22px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+
+.policy-close:hover {
+    opacity: .5;
+}
+
+.policy-content {
+    display: none;
+}
+
+.policy-content.active {
+    display: block;
+}
+
+.policy-content h2 {
+    margin-bottom: 12px;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.policy-content > p {
+    margin-bottom: 30px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+.policy-item {
+    padding: 19px 0;
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.policy-item h3 {
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.policy-item p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: .2px;
+}
+
+.policy-item a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* ==================================================
+   ROXX — ACCOUNT ICON
+================================================== */
+
+.account-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.account-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .2s ease;
+}
+
+.account-icon:hover svg {
+    opacity: .55;
+}
+
+
+/* ==================================================
+   ROXX — SEARCH OVERLAY FIX
+================================================== */
+
+.search-overlay {
+    background: rgba(0,0,0,.96);
+}
+
+.search-box input {
+    color: #fff;
+}
+
+.search-box input::placeholder {
+    color: #777;
+}
+
+.search-box .close-button {
+    color: #fff;
+}
+
+
+/* ==================================================
+   ROXX — POLICY MODAL MOBILE
+================================================== */
+
+@media (max-width: 650px) {
+
+    .policy-overlay {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .policy-modal {
+        width: 100%;
+        max-height: 88dvh;
+        padding: 52px 23px 30px;
+    }
+
+    .policy-close {
+        top: 12px;
+        right: 15px;
+    }
+
+    .policy-content h2 {
+        font-size: 22px;
+    }
+
+    .policy-content > p {
+        font-size: 9px;
+        margin-bottom: 23px;
+    }
+
+    .policy-item {
+        padding: 16px 0;
+    }
+
+    .policy-item h3 {
+        font-size: 10px;
+    }
+
+    .policy-item p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .account-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .account-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+/* =========================================
+   ROXX MEDIA PLAYER CONTENT
+========================================= */
+
+.roxx-player-screen .roxx-media-content {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+}

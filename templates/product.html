@@ -1,100 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-
-    <meta name="description"
-          content="{{ product.name }} — ROXX original streetwear.">
+    <meta name="theme-color" content="#050505">
 
     <title>{{ product.name }} | ROXX</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}?v=2">
+          href="{{ url_for('static', filename='css/product.css') }}">
 </head>
 
+<body>
 
-<body class="roxx-product-page">
+    <div id="roxx-starfield" aria-hidden="true"></div>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement-wrapper">
+
+        <div class="announcement-bar">
+            <div class="announcement-track">
+                <span>NEW COLLECTION AVAILABLE</span>
+                <span>ROXX — FUTURE LAB</span>
+                <span>NEW COLLECTION AVAILABLE</span>
+                <span>ROXX — FUTURE LAB</span>
+            </div>
+        </div>
+
+        <div class="announcement-bar secondary">
+            <div class="announcement-track reverse">
+                <span>DESIGNED TO STAND OUT</span>
+                <span>WELCOME TO ROXXWORLD</span>
+                <span>DESIGNED TO STAND OUT</span>
+                <span>WELCOME TO ROXXWORLD</span>
+            </div>
+        </div>
+
+    </div>
 
 
     <!-- HEADER -->
+    <header class="product-header">
 
-    <header class="roxx-header">
+        <a href="/shop"
+           class="header-icon shop-icon"
+           aria-label="Shop">
 
-        <div class="roxx-header-left">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6H21M3 12H21M3 18H21"/>
+            </svg>
 
-            <button
-                class="roxx-menu-button"
-                id="menuButton"
-                type="button"
-                aria-label="Open menu"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
+        </a>
 
 
-        <div class="roxx-header-center">
+        <!-- 3D ROXX LOGO -->
+        <a href="/shop"
+           class="roxx-logo roxx-3d-logo"
+           aria-label="ROXX Home">
 
-            <a href="{{ url_for('home') }}"
-               class="roxx-logo roxx-3d-logo">
+            <iframe
+                src="{{ url_for('static', filename='roxx-3d-logo.html') }}"
+                title="ROXX 3D Logo">
+            </iframe>
 
-                <iframe
-                    src="{{ url_for('static', filename='roxx-3d-logo.html') }}"
-                    title="ROXX 3D Logo"
-                    allowtransparency="true">
-                </iframe>
+        </a>
 
+
+        <div class="header-right">
+
+            <a href="/shop#new-collection" class="header-link">
+                NEW COLLECTION
             </a>
 
-        </div>
+            <a href="/connect" class="header-link">
+                CONNECT
+            </a>
 
+            <a href="/cart"
+               class="header-icon bag-icon"
+               aria-label="Shopping Bag">
 
-        <div class="roxx-header-right">
-
-            <button
-                class="roxx-search-button"
-                type="button"
-                aria-label="Search"
-            >
-
-                <svg viewBox="0 0 24 24">
-
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <path d="m16 16 5 5"></path>
-
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 4H5L7.5 16H19L21 7H6"/>
+                    <circle cx="9" cy="20" r="1"/>
+                    <circle cx="18" cy="20" r="1"/>
                 </svg>
-
-            </button>
-
-
-            <a
-                href="{{ url_for('cart') }}"
-                class="roxx-cart-button"
-                aria-label="Shopping bag"
-            >
-
-                <svg viewBox="0 0 24 24">
-
-                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
-
-                </svg>
-
-                {% if cart_count %}
-                    <span class="cart-count">{{ cart_count }}</span>
-                {% endif %}
 
             </a>
 
@@ -104,104 +94,160 @@
 
 
 
-    <!-- MENU -->
+    <!-- MAIN -->
+    <main class="product-page">
 
-    <div class="roxx-menu-panel" id="menuPanel">
-
-        <a href="{{ url_for('home') }}">HOME</a>
-
-        <a href="{{ url_for('products_page') }}">SHOP</a>
-
-        <a href="{{ url_for('about') }}">ABOUT</a>
-
-        <a href="{{ url_for('contact') }}">CONTACT</a>
-
-    </div>
-
-
-
-    <!-- BREADCRUMB -->
-
-    <div class="roxx-product-breadcrumb">
-
-        <a href="{{ url_for('home') }}">HOME</a>
-
-        <span>/</span>
-
-        <a href="{{ url_for('products_page') }}">SHOP</a>
-
-        <span>/</span>
-
-        <span>{{ product.name|upper }}</span>
-
-    </div>
-
-
-
-    <main>
-
-
-        <!-- PRODUCT -->
-
-        <section class="roxx-product-layout">
+        <!-- PRODUCT SECTION -->
+        <section class="product-section">
 
 
             <!-- PRODUCT GALLERY -->
+            <div class="product-gallery">
 
-            <div
-                class="roxx-product-visual roxx-product-gallery"
+                {% set gallery = namespace(images=[]) %}
 
-                data-front-src="{{ product.image or '' }}"
+                {% if product.image %}
+                    {% set _ = gallery.images.append(product.image) %}
+                {% endif %}
 
-                data-back-src="{{ product.back_image or '' }}"
-            >
+                {% if product.images %}
+                    {% for image in product.images %}
+                        {% if image and image not in gallery.images %}
+                            {% set _ = gallery.images.append(image) %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+                {% if product.back_image and product.back_image not in gallery.images %}
+                    {% set _ = gallery.images.append(product.back_image) %}
+                {% endif %}
 
 
                 <!-- MAIN IMAGE -->
+                <div class="product-main-image" id="productImageContainer">
 
-                <div class="roxx-product-main-image">
+                    {% if gallery.images %}
 
-                    {% if product.image %}
-
-                    <img
-                        id="mainProductImage"
-                        src="{{ product.image }}"
-                        alt="{{ product.name }} Front"
-                        fetchpriority="high"
-                    >
+                        <img
+                            id="mainProductImage"
+                            src="{{ gallery.images[0] }}"
+                            alt="{{ product.name }}"
+                            draggable="false"
+                        >
 
                     {% else %}
 
-                    <div class="roxx-image-placeholder">
-                        ROXX
-                    </div>
+                        <div class="product-image-placeholder">
+                            IMAGE UNAVAILABLE
+                        </div>
 
                     {% endif %}
+
+
+                    <div class="image-loading" id="imageLoading">
+                        LOADING
+                    </div>
+
+
+                   
+                </div>
+
+
+
+                <!-- IMAGE NAVIGATION -->
+                <div class="gallery-navigation">
+
+                    <button
+                        type="button"
+                        class="gallery-arrow"
+                        id="previousImage"
+                        aria-label="Previous image">
+
+                        ←
+
+                    </button>
+
+
+                    <span class="image-counter">
+
+                        <span id="currentImageNumber">1</span>
+                        /
+                        <span id="totalImageNumber">
+                            {{ gallery.images|length }}
+                        </span>
+
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="gallery-arrow"
+                        id="nextImage"
+                        aria-label="Next image">
+
+                        →
+
+                    </button>
 
                 </div>
 
 
 
-                <!-- BACK THUMBNAIL -->
+                <!-- THUMBNAILS -->
+                {% if gallery.images|length > 1 %}
 
-                {% if product.back_image %}
+                <div class="product-thumbnails" id="productThumbnails">
 
-                <button
-                    type="button"
-                    class="roxx-back-thumbnail"
-                    id="backThumbnail"
-                    aria-label="Show back image"
-                >
+                    {% for image in gallery.images %}
 
-                    <img
-                        id="backThumbnailImage"
-                        src="{{ product.back_image }}"
-                        alt="{{ product.name }} Back"
-                    >
+                        <button
+                            type="button"
+                            class="product-thumbnail {% if loop.first %}active{% endif %}"
+                            data-image-index="{{ loop.index0 }}"
+                            aria-label="View image {{ loop.index }}">
 
-                </button>
+                            <img
+                                src="{{ image }}"
+                                alt="{{ product.name }} image {{ loop.index }}"
+                                loading="lazy"
+                            >
+
+                        </button>
+
+                    {% endfor %}
+
+                </div>
 
                 {% endif %}
+
+
+
+                <!-- PRODUCT TITLE UNDER IMAGE -->
+                <div class="gallery-product-title">
+
+                    <span class="gallery-product-label">
+                        ROXX / PRODUCT
+                    </span>
+
+                    <h1>{{ product.name }}</h1>
+
+                </div>
+
+
+
+                <!-- GALLERY DATA -->
+                <div id="productGalleryData" hidden>
+
+                    {% for image in gallery.images %}
+
+                        <span
+                            data-image="{{ image }}"
+                            data-transparent="{% if image in product.transparent_images|default([]) %}true{% else %}false{% endif %}">
+                        </span>
+
+                    {% endfor %}
+
+                </div>
 
 
             </div>
@@ -209,163 +255,188 @@
 
 
             <!-- PRODUCT INFORMATION -->
+            <div class="product-information">
 
-            <div class="roxx-product-info-panel">
+
+                <div class="product-category">
+                    ROXX / COLLECTION
+                </div>
 
 
-                <div class="product-overline">
+                <div class="product-heading">
 
-                    <span>{{ product.category|upper }}</span>
+                    <h1>{{ product.name }}</h1>
 
-                    <span>ROXX ORIGINALS™</span>
+                    <span class="product-reference-number">
+                        PRODUCT / {{ "%03d"|format(product.id) }}
+                    </span>
 
                 </div>
 
 
 
-                <span class="roxx-product-number">
+                <!-- PRICE -->
+                <div class="product-pricing">
 
-                    PRODUCT / 001
+                    <span class="current-price">
+                        {{ "%.2f"|format(product.price) }} EGP
+                    </span>
 
-                </span>
+                    {% if product.compare_at_price %}
+
+                        <span class="old-price">
+                            {{ "%.2f"|format(product.compare_at_price) }} EGP
+                        </span>
+
+                    {% endif %}
+
+                </div>
 
 
 
-                <div class="roxx-product-heading">
+                <!-- DESCRIPTION -->
+                {% if product.description %}
 
-                    <h1>
-                        {{ product.name|upper|replace(' — ', ' ') }}
-                    </h1>
-
-
-                    <div class="roxx-product-price">
-
-                        EGP {{ '%.0f'|format(product.price) }}
-
+                    <div class="product-description">
+                        {{ product.description }}
                     </div>
 
-                </div>
+                {% endif %}
+
+
+
+                <div class="product-divider"></div>
 
 
 
                 <!-- ADD TO CART -->
-
                 <form
-                    id="addToCartForm"
-                    action="{{ url_for('add_to_cart', product_id=product.id) }}"
                     method="POST"
-                >
+                    action="{{ url_for('add_to_cart', product_id=product.id) }}"
+                    id="addToCartForm">
 
 
-                    <!-- SIZE -->
+                    <!-- SIZE SELECTOR -->
+                    <div class="product-option">
 
-                    <div class="selector-heading">
+                        <div class="option-heading">
 
-                        <span>SELECT SIZE</span>
+                            <span>SELECT SIZE</span>
 
-                        <button
-                            type="button"
-                            class="size-guide-trigger"
-                            id="sizeGuideOpen"
+                            <button
+                                type="button"
+                                class="size-guide-button"
+                                id="sizeGuideButton">
+
+                                SIZE GUIDE
+
+                            </button>
+
+                        </div>
+
+
+
+                        <div class="size-options">
+
+                            {% for size in ['S', 'M', 'L', 'XL'] %}
+
+                                {% set matching_variants = product.variants
+                                    | selectattr('size', 'equalto', size)
+                                    | list %}
+
+                                {% set available_variant = namespace(item=none) %}
+
+                                {% for variant in matching_variants %}
+
+                                    {% if variant.available and not available_variant.item %}
+                                        {% set available_variant.item = variant %}
+                                    {% endif %}
+
+                                {% endfor %}
+
+
+                                <button
+                                    type="button"
+                                    class="size-option"
+                                    data-size="{{ size }}"
+
+                                    {% if available_variant.item %}
+
+                                        data-variant-id="{{ available_variant.item.id }}"
+
+                                    {% else %}
+
+                                        disabled
+                                        aria-label="{{ size }} unavailable"
+
+                                    {% endif %}>
+
+                                    {{ size }}
+
+                                </button>
+
+                            {% endfor %}
+
+                        </div>
+
+
+
+                        <input
+                            type="hidden"
+                            id="selectedVariant"
+                            name="variant_id"
+                            value=""
                         >
 
-                            SIZE GUIDE +
 
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- SHOPIFY VARIANTS -->
-
-                    <div
-                        class="roxx-size-options"
-                        role="group"
-                        aria-label="Choose a size"
-                    >
-
-                        {% for variant in product.variants %}
-
-                        {% set display_size = variant.size or variant.title %}
-
-                        <button
-                            type="button"
-
-                            class="roxx-size-btn"
-
-                            data-size="{{ display_size }}"
-
-                            data-variant-id="{{ variant.id }}"
-
-                            aria-pressed="false"
-
-                            {% if not variant.available %}
-                                disabled
-                                aria-disabled="true"
-                            {% endif %}
-                        >
-
-                            {{ display_size|upper }}
-
-                            {% if not variant.available %}
-                                <span class="size-unavailable">SOLD OUT</span>
-                            {% endif %}
-
-                        </button>
-
-                        {% endfor %}
+                        <p class="size-message" id="sizeMessage">
+                            SELECT YOUR SIZE
+                        </p>
 
                     </div>
-
-
-
-                    <!-- SELECTED SIZE -->
-
-                    <input
-                        type="hidden"
-                        name="size"
-                        id="selectedSize"
-                    >
-
-
-                    <!-- SHOPIFY VARIANT ID -->
-
-                    <input
-                        type="hidden"
-                        name="variant_id"
-                        id="selectedVariant"
-                    >
 
 
 
                     <!-- QUANTITY -->
+                    <div class="quantity-section">
 
-                    <div class="quantity-row">
+                        <span class="quantity-label">
+                            QUANTITY
+                        </span>
 
-                        <span>QUANTITY</span>
 
-
-                        <div class="roxx-quantity">
+                        <div class="quantity-control">
 
                             <button
                                 type="button"
-                                id="qtyMinus"
-                                aria-label="Decrease quantity"
-                            >
+                                class="quantity-button"
+                                id="decreaseQuantity"
+                                aria-label="Decrease quantity">
+
                                 −
+
                             </button>
 
 
-                            <output id="quantityValue">1</output>
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                max="99"
+                                readonly
+                            >
 
 
                             <button
                                 type="button"
-                                id="qtyPlus"
-                                aria-label="Increase quantity"
-                            >
+                                class="quantity-button"
+                                id="increaseQuantity"
+                                aria-label="Increase quantity">
+
                                 +
+
                             </button>
 
                         </div>
@@ -374,62 +445,68 @@
 
 
 
-                    <input
-                        type="hidden"
-                        name="quantity"
-                        id="quantityInput"
-                        value="1"
-                    >
-
-
-
-                    <!-- ADD TO BAG -->
-
+                    <!-- ADD TO CART BUTTON -->
                     <button
-                        class="roxx-add-button"
                         type="submit"
-                        {% if not product.available %}
-                            disabled
-                        {% endif %}
-                    >
+                        class="add-to-bag-button"
+                        id="addToBagButton"
+                        disabled>
 
-                        <span>
-                            {% if product.available %}
-                                ADD TO BAG
-                            {% else %}
-                                SOLD OUT
-                            {% endif %}
-                        </span>
+                        ADD TO CART
 
                     </button>
 
+
+                    <p class="add-to-cart-note">
+                        SELECT YOUR SIZE BEFORE ADDING TO BAG
+                    </p>
 
                 </form>
 
 
 
-                <!-- PRODUCT ACCORDIONS -->
-
-                <div class="roxx-product-accordions">
+                <div class="product-divider"></div>
 
 
-                    <!-- SHIPPING -->
 
-                    <details class="roxx-accordion">
+                <!-- PRODUCT DETAILS -->
+                <div class="product-details">
+
+
+                    <details>
 
                         <summary>
-
-                            <span>SHIPPING INFORMATION</span>
-
-                            <b></b>
-
+                            PRODUCT DETAILS
                         </summary>
 
+                        <div class="details-content">
 
-                        <div class="roxx-accordion-content">
+                            <p>Fabric: Cotton Milton Sponge.</p>
+                            <p>Print: Premium Puffy Print.</p>
+                            <p>Hood: Double-Layer Hood.</p>
+                            <p>Stitching: Two Rows of Stitching.</p>
+
+                        </div>
+
+                    </details>
+
+
+
+                    <details>
+
+                        <summary>
+                            SHIPPING & RETURNS
+                        </summary>
+
+                        <div class="details-content">
 
                             <p>
-                                Delivery within 3–5 business days.
+                                Shipping, returns and exchange information
+                                is available in our store policy.
+                            </p>
+
+                            <p>
+                                Estimated delivery: 3–5 business days.
                             </p>
 
                         </div>
@@ -438,56 +515,24 @@
 
 
 
-                    <!-- RETURNS -->
-
-                    <details class="roxx-accordion">
+                    <details>
 
                         <summary>
-
-                            <span>RETURNS & EXCHANGES</span>
-
-                            <b></b>
-
+                            CARE INSTRUCTIONS
                         </summary>
 
+                        <div class="details-content">
 
-                        <div class="roxx-accordion-content">
+                            {% if product.care %}
 
-                            <p>
-                                Returns are accepted within 7 days of delivery.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-
-                    <!-- DESCRIPTION -->
-
-                    <details class="roxx-accordion">
-
-                        <summary>
-
-                            <span>FULL DESCRIPTION</span>
-
-                            <b></b>
-
-                        </summary>
-
-
-                        <div class="roxx-accordion-content">
-
-                            {% if product.description %}
-
-                                <p>
-                                    {{ product.description }}
-                                </p>
+                                <p>{{ product.care }}</p>
 
                             {% else %}
 
                                 <p>
-                                    Discover the latest ROXX original streetwear.
+                                    Wash inside out with similar colours.
+                                    Use cold water and a gentle cycle.
+                                    Do not iron directly over the print.
                                 </p>
 
                             {% endif %}
@@ -496,6 +541,189 @@
 
                     </details>
 
+
+                </div>
+
+
+
+                <div class="product-reference">
+                    ROXX — FUTURE LAB
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PREVIOUS / NEXT PRODUCT -->
+        <section class="product-navigation">
+
+            <div class="product-navigation-label">
+                ROXX / KEEP EXPLORING
+            </div>
+
+
+            <div class="product-navigation-links">
+
+                {% if previous_product %}
+
+                    <a
+                        href="{{ url_for('product_page', product_id=previous_product.id) }}"
+                        class="previous-product-link">
+
+                        <span class="navigation-direction">
+                            ← PREVIOUS PRODUCT
+                        </span>
+
+                        <span class="navigation-product-name">
+                            {{ previous_product.name }}
+                        </span>
+
+                    </a>
+
+                {% else %}
+
+                    <div class="previous-product-link unavailable">
+
+                        <span class="navigation-direction">
+                            ← PREVIOUS PRODUCT
+                        </span>
+
+                        <span class="navigation-product-name">
+                            NO PREVIOUS PRODUCT
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if next_product %}
+
+                    <a
+                        href="{{ url_for('product_page', product_id=next_product.id) }}"
+                        class="next-product-link">
+
+                        <span class="navigation-direction">
+                            NEXT PRODUCT →
+                        </span>
+
+                        <span class="navigation-product-name">
+                            {{ next_product.name }}
+                        </span>
+
+                    </a>
+
+                {% else %}
+
+                    <div class="next-product-link unavailable">
+
+                        <span class="navigation-direction">
+                            NEXT PRODUCT →
+                        </span>
+
+                        <span class="navigation-product-name">
+                            NO NEXT PRODUCT
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ORDER TIMELINE -->
+        <section class="order-timeline">
+
+            <div class="timeline-heading">
+
+                <span>ROXX / YOUR ORDER</span>
+
+                <h2>WHAT HAPPENS NEXT?</h2>
+
+                <p>
+                    From our store to your door.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-steps">
+
+
+                <div class="timeline-step">
+
+                    <span class="timeline-number">01</span>
+
+                    <div class="timeline-step-content">
+
+                        <h3>ORDER PLACED</h3>
+
+                        <p>
+                            Your order is received and confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="timeline-step">
+
+                    <span class="timeline-number">02</span>
+
+                    <div class="timeline-step-content">
+
+                        <h3>PROCESSING</h3>
+
+                        <p>
+                            Your items are prepared for shipment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="timeline-step">
+
+                    <span class="timeline-number">03</span>
+
+                    <div class="timeline-step-content">
+
+                        <h3>SHIPPED</h3>
+
+                        <p>
+                            Your package is on its way.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="timeline-step">
+
+                    <span class="timeline-number">04</span>
+
+                    <div class="timeline-step-content">
+
+                        <h3>DELIVERED</h3>
+
+                        <p>
+                            Your ROXX order arrives.
+                        </p>
+
+                    </div>
 
                 </div>
 
@@ -507,83 +735,62 @@
 
 
         <!-- RELATED PRODUCTS -->
-
         {% if related_products %}
 
-        <section class="roxx-related">
+        <section class="related-products">
 
+            <div class="related-heading">
 
-            <div class="roxx-related-heading">
+                <span>ROXX / DISCOVER</span>
 
-                <p>ROXX / FUTURE LAB</p>
-
-                <h2>
-
-                    YOU MAY ALSO LIKE<span>.</span>
-
-                </h2>
+                <h2>YOU MAY ALSO LIKE</h2>
 
             </div>
 
 
-
-            <div class="roxx-related-grid">
+            <div class="related-products-grid">
 
                 {% for item in related_products %}
 
-                <a
-                    class="roxx-related-card"
-                    href="{{ url_for('product_page', product_id=item.id) }}"
-                >
+                    <a
+                        href="{{ url_for('product_page', product_id=item.id) }}"
+                        class="related-product-card">
 
 
-                    <div class="roxx-related-image">
+                        <div class="related-product-image">
 
-                        {% if item.image %}
+                            {% if item.image %}
 
-                        <img
-                            src="{{ item.image }}"
-                            alt="{{ item.name }}"
-                            loading="lazy"
-                        >
+                                <img
+                                    src="{{ item.image }}"
+                                    alt="{{ item.name }}"
+                                    loading="lazy"
+                                    data-related-image
+                                    data-transparent="{% if item.image in item.transparent_images|default([]) %}true{% else %}false{% endif %}"
+                                >
 
-                        {% endif %}
+                            {% endif %}
 
-                        <span>VIEW PRODUCT ↗</span>
-
-                    </div>
-
-
-
-                    <div class="roxx-related-meta">
-
-                        <small>
-
-                            PRODUCT {{ '%03d'|format(loop.index) }}
-
-                        </small>
+                        </div>
 
 
-                        <strong>
-                            {{ item.name|upper }}
-                        </strong>
+                        <div class="related-product-info">
 
+                            <span class="related-product-name">
+                                {{ item.name }}
+                            </span>
 
-                        <b>
+                            <span class="related-product-price">
+                                {{ "%.2f"|format(item.price) }} EGP
+                            </span>
 
-                            EGP {{ '%.0f'|format(item.price) }}
+                        </div>
 
-                        </b>
-
-                    </div>
-
-
-                </a>
+                    </a>
 
                 {% endfor %}
 
             </div>
-
 
         </section>
 
@@ -594,289 +801,662 @@
 
 
 
-    <!-- FULLSCREEN IMAGE ZOOM -->
-
-    <div class="roxx-zoom-overlay" id="roxxZoomOverlay">
-
-
-        <button
-            class="roxx-zoom-close"
-            id="roxxZoomClose"
-            type="button"
-            aria-label="Close image"
-        >
-
-            &times;
-
-        </button>
-
-
-
-        <div class="roxx-zoom-scroll">
-
-
-            <!-- FRONT -->
-
-            <div class="roxx-zoom-item">
-
-                <img
-                    id="roxxZoomFront"
-                    src=""
-                    alt="ROXX Product Front"
-                >
-
-                <span>FRONT / 001</span>
-
-            </div>
-
-
-
-            <!-- BACK -->
-
-            <div
-                class="roxx-zoom-item"
-                id="roxxZoomBackContainer"
-            >
-
-                <img
-                    id="roxxZoomBack"
-                    src=""
-                    alt="ROXX Product Back"
-                >
-
-                <span>BACK / 002</span>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-
-
-    <!-- FOOTER -->
-
-    <footer class="roxx-product-footer">
-
-        <a href="{{ url_for('home') }}" class="footer-logo">
-
-            ROXX
-
-        </a>
-
-
-        <p>WEAR YOUR ATTITUDE.</p>
-
-
-        <small>
-
-            © 2026 ROXX. ALL RIGHTS RESERVED.
-
-        </small>
-
-    </footer>
-
-
-
-    <!-- SIZE GUIDE -->
-
+    <!-- SIZE GUIDE MODAL -->
     <div
-        class="size-guide-modal"
+        class="size-guide-overlay"
         id="sizeGuideModal"
-        aria-hidden="true"
-    >
-
+        aria-hidden="true">
 
         <div
-            class="size-guide-card"
+            class="size-guide-modal"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="sizeGuideTitle"
-        >
+            aria-labelledby="sizeGuideTitle">
 
 
-            <button
-                type="button"
-                class="size-guide-close"
-                id="sizeGuideClose"
-                aria-label="Close size guide"
-            >
+            <div class="size-guide-header">
 
-                ×
+                <div>
 
-            </button>
+                    <span>ROXX / FIT GUIDE</span>
 
+                    <h2 id="sizeGuideTitle">
+                        SIZE GUIDE
+                    </h2>
 
-
-            <p>ROXX / FIT HELP</p>
+                </div>
 
 
-            <h2 id="sizeGuideTitle">
+                <button
+                    type="button"
+                    class="size-guide-close"
+                    id="closeSizeGuide"
+                    aria-label="Close size guide">
 
-                SIZE GUIDE<span>.</span>
+                    ×
 
-            </h2>
+                </button>
+
+            </div>
+
+
+
+            <!-- TABS -->
+            <div class="size-guide-tabs">
+
+                <button
+                    type="button"
+                    class="size-guide-tab active"
+                    data-size-tab="chart">
+
+                    SIZE CHART
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="size-guide-tab"
+                    data-size-tab="finder">
+
+                    FIND MY SIZE
+
+                </button>
+
+            </div>
 
 
 
             <!-- SIZE CHART -->
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>SIZE</th>
-
-                        <th>CHEST</th>
-
-                        <th>LENGTH</th>
-
-                    </tr>
-
-                </thead>
+            <div
+                class="size-guide-panel active"
+                id="sizeChartPanel">
 
 
-                <tbody>
+                <div class="size-chart-wrapper">
 
-                    <tr>
+                    <table class="size-chart">
 
-                        <td>S</td>
+                        <thead>
 
-                        <td>36–38 in</td>
+                            <tr>
+                                <th>SIZE</th>
+                                <th>WIDTH</th>
+                                <th>LENGTH</th>
+                                <th>SLEEVE</th>
+                            </tr>
 
-                        <td>26 in</td>
-
-                    </tr>
-
-
-                    <tr>
-
-                        <td>M</td>
-
-                        <td>38–40 in</td>
-
-                        <td>27 in</td>
-
-                    </tr>
+                        </thead>
 
 
-                    <tr>
+                        <tbody>
 
-                        <td>L</td>
+                            <tr>
+                                <td>S</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
 
-                        <td>40–42 in</td>
+                            <tr>
+                                <td>M</td>
+                                <td>58 CM</td>
+                                <td>66 CM</td>
+                                <td>58 CM</td>
+                            </tr>
 
-                        <td>28 in</td>
+                            <tr>
+                                <td>L</td>
+                                <td>60 CM</td>
+                                <td>68 CM</td>
+                                <td>60 CM</td>
+                            </tr>
 
-                    </tr>
+                            <tr>
+                                <td>XL</td>
+                                <td>62 CM</td>
+                                <td>70 CM</td>
+                                <td>62 CM</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
 
-                    <tr>
+                <p class="size-chart-note">
+                    Measurements are in centimetres.
+                    Allow a possible measurement tolerance of ±2 CM.
+                </p>
 
-                        <td>XL</td>
+                <p class="size-chart-note">
+                    S size measurements are not currently available.
+                </p>
 
-                        <td>42–44 in</td>
-
-                        <td>29 in</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-
-
-            <small>
-
-                Measurements are approximate.
-                Please check the garment measurements before ordering.
-
-            </small>
+            </div>
 
 
 
-            <div class="roxx-size-finder">
+            <!-- SIZE FINDER -->
+            <div
+                class="size-guide-panel"
+                id="sizeFinderPanel">
 
 
-                <div class="roxx-size-finder-heading">
+                <div class="size-finder-intro">
 
-                    <span>01 / PERSONAL FIT</span>
-
-
-                    <h3>
-
-                        FIND YOUR SIZE<span>.</span>
-
-                    </h3>
-
+                    <h3>FIND YOUR SIZE</h3>
 
                     <p>
-
-                        Compare the measurements with a garment you already own
-                        to choose your preferred fit.
-
+                        Enter your measurements to help identify
+                        your preferred fit.
                     </p>
+
+                </div>
+
+
+                <div class="size-finder-fields">
+
+                    <div class="finder-field">
+
+                        <label for="finderHeight">
+                            HEIGHT (CM)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="finderHeight"
+                            min="1"
+                            max="250"
+                            placeholder="Your height">
+
+                    </div>
+
+
+
+                    <div class="finder-field">
+
+                        <label for="finderWeight">
+                            WEIGHT (KG)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="finderWeight"
+                            min="1"
+                            max="300"
+                            placeholder="Your weight">
+
+                    </div>
+
+                </div>
+
+
+                <div class="size-finder-result" id="sizeFinderResult">
+
+                    SIZE RECOMMENDATIONS WILL BE AVAILABLE
+                    AFTER THE FIT DATA IS CONFIRMED.
 
                 </div>
 
 
             </div>
 
-
         </div>
 
     </div>
 
+<!-- ROXX FULLSCREEN IMAGE GALLERY -->
+<div class="roxx-fullscreen-gallery" id="roxxFullscreenGallery">
+
+    <button
+        type="button"
+        class="roxx-fullscreen-close"
+        id="roxxFullscreenClose"
+        aria-label="Close"
+    >×</button>
+
+    <div
+        class="roxx-fullscreen-images"
+        id="roxxFullscreenImages"
+    ></div>
+
+</div>
+
+    <!-- FOOTER -->
+    <footer class="product-footer">
+
+        <a href="/shop" class="footer-logo">
+            ROXX
+        </a>
 
 
-    <!-- JAVASCRIPT -->
+        <span>
+            ROXX — FUTURE LAB
+        </span>
+
+
+        <div class="footer-links">
+
+            <a href="/shop">SHOP</a>
+            <a href="/connect">CONNECT</a>
+            <a href="/cart">BAG</a>
+
+        </div>
+
+
+        <span class="footer-copyright">
+            © 2026 ROXX. ALL RIGHTS RESERVED.
+        </span>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         ROXX PRODUCT PAGE JAVASCRIPT
+    ====================================================== -->
 
     <script>
 
+    document.addEventListener("DOMContentLoaded", function () {
 
-        // =========================================
-        // MENU
-        // =========================================
+/* =========================================
+   ROXX — FULLSCREEN SCROLL GALLERY
+========================================= */
 
-        const menuButton =
-            document.getElementById('menuButton');
+(() => {
+    const mainImage = document.getElementById("mainProductImage");
+    const galleryData = document.getElementById("productGalleryData");
 
-        const menuPanel =
-            document.getElementById('menuPanel');
+    const overlay = document.getElementById("roxxFullscreenGallery");
+    const imagesContainer = document.getElementById("roxxFullscreenImages");
+    const closeButton = document.getElementById("roxxFullscreenClose");
+
+    if (!mainImage || !galleryData || !overlay || !imagesContainer || !closeButton) {
+        return;
+    }
+
+    function openFullscreenGallery() {
+        imagesContainer.innerHTML = "";
+
+        const images = [...galleryData.querySelectorAll("[data-image]")]
+            .map(item => item.dataset.image)
+            .filter(Boolean);
+
+        if (!images.length && mainImage.src) {
+            images.push(mainImage.src);
+        }
+
+        images.forEach(src => {
+            const image = document.createElement("img");
+
+            image.src = src;
+            image.alt = "ROXX Product Image";
+            image.loading = "eager";
+
+            imagesContainer.appendChild(image);
+        });
+
+        overlay.classList.add("active");
+        document.body.classList.add("roxx-fullscreen-open");
+        overlay.scrollTop = 0;
+    }
+
+    function closeFullscreenGallery() {
+        overlay.classList.remove("active");
+        document.body.classList.remove("roxx-fullscreen-open");
+    }
+
+    mainImage.addEventListener("click", openFullscreenGallery);
+
+    closeButton.addEventListener("click", closeFullscreenGallery);
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && overlay.classList.contains("active")) {
+            closeFullscreenGallery();
+        }
+    });
+
+})();
+        /* =================================================
+           PRODUCT GALLERY
+        ================================================= */
+
+        const galleryData = Array.from(
+            document.querySelectorAll("#productGalleryData span")
+        ).map(item => ({
+            src: item.dataset.image,
+            transparent: item.dataset.transparent === "true"
+        }));
 
 
-        menuButton.addEventListener('click', () => {
+        const mainImage =
+            document.getElementById("mainProductImage");
 
-            menuPanel.classList.toggle('active');
+        const imageContainer =
+            document.getElementById("productImageContainer");
+
+        const previousButton =
+            document.getElementById("previousImage");
+
+        const nextButton =
+            document.getElementById("nextImage");
+
+        const currentNumber =
+            document.getElementById("currentImageNumber");
+
+        const totalNumber =
+            document.getElementById("totalImageNumber");
+
+        const loadingIndicator =
+            document.getElementById("imageLoading");
+
+        const thumbnails =
+            Array.from(document.querySelectorAll(".product-thumbnail"));
+
+
+        let currentImageIndex = 0;
+
+        let zoomActive = false;
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+
+        if (totalNumber) {
+            totalNumber.textContent = galleryData.length;
+        }
+
+
+        /* UPDATE IMAGE */
+
+        function showProductImage(index) {
+
+            if (!mainImage || galleryData.length === 0) {
+                return;
+            }
+
+
+            currentImageIndex =
+                (index + galleryData.length) % galleryData.length;
+
+
+            const selectedImage = galleryData[currentImageIndex];
+
+
+            /* Reset zoom */
+
+            resetZoom();
+
+
+            /* Loading state */
+
+            if (loadingIndicator) {
+                loadingIndicator.classList.add("active");
+            }
+
+
+            mainImage.style.opacity = "0";
+
+
+            const imageLoader = new Image();
+
+
+            imageLoader.onload = function () {
+
+                mainImage.src = selectedImage.src;
+
+                mainImage.alt =
+                    document.title.replace(" | ROXX", "");
+
+
+                mainImage.style.opacity = "1";
+
+
+                /* Transparency glow */
+
+                imageContainer?.classList.toggle(
+                    "has-transparent-background",
+                    selectedImage.transparent
+                );
+
+
+                /* Counter */
+
+                if (currentNumber) {
+                    currentNumber.textContent =
+                        currentImageIndex + 1;
+                }
+
+
+                /* Loading */
+
+                if (loadingIndicator) {
+                    loadingIndicator.classList.remove("active");
+                }
+
+
+                /* Active thumbnail */
+
+                thumbnails.forEach((thumbnail, thumbnailIndex) => {
+
+                    thumbnail.classList.toggle(
+                        "active",
+                        thumbnailIndex === currentImageIndex
+                    );
+
+                });
+
+
+                /* Keep active thumbnail visible */
+
+                const activeThumbnail = thumbnails[currentImageIndex];
+
+                if (activeThumbnail) {
+
+                    activeThumbnail.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest",
+                        inline: "center"
+                    });
+
+                }
+
+            };
+
+
+            imageLoader.onerror = function () {
+
+                if (loadingIndicator) {
+                    loadingIndicator.classList.remove("active");
+                }
+
+                mainImage.style.opacity = "1";
+
+                console.error(
+                    "ROXX: Unable to load product image:",
+                    selectedImage.src
+                );
+
+            };
+
+
+            imageLoader.src = selectedImage.src;
+
+
+            if (imageLoader.complete) {
+                imageLoader.onload();
+            }
+
+        }
+
+
+
+        /* IMAGE ARROWS */
+
+        previousButton?.addEventListener("click", function () {
+
+            showProductImage(currentImageIndex - 1);
+
+        });
+
+
+        nextButton?.addEventListener("click", function () {
+
+            showProductImage(currentImageIndex + 1);
 
         });
 
 
 
-        // =========================================
-        // SHOPIFY VARIANT SELECTION
-        // =========================================
+        /* THUMBNAILS */
+
+        thumbnails.forEach((thumbnail, index) => {
+
+            const thumbnailImage =
+                thumbnail.querySelector("img");
+
+
+            if (
+                galleryData[index] &&
+                galleryData[index].transparent &&
+                thumbnailImage
+            ) {
+
+                thumbnail.classList.add(
+                    "has-transparent-background"
+                );
+
+            }
+
+
+            thumbnail.addEventListener("click", function () {
+
+                showProductImage(index);
+
+            });
+
+        });
+
+
+
+        /* INITIAL IMAGE */
+
+        if (galleryData.length > 0 && mainImage) {
+
+            imageContainer?.classList.toggle(
+                "has-transparent-background",
+                galleryData[0].transparent
+            );
+
+        }
+
+            /* =================================================
+               MOBILE TOUCH GALLERY
+            ================================================= */
+
+            imageContainer.addEventListener("touchstart", function (event) {
+
+                if (!event.touches || event.touches.length !== 1) {
+                    return;
+                }
+
+
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+
+            }, { passive: true });
+
+
+
+            imageContainer.addEventListener("touchend", function (event) {
+
+                if (!event.changedTouches || event.changedTouches.length !== 1) {
+                    return;
+                }
+
+
+                const touchEndX =
+                    event.changedTouches[0].clientX;
+
+
+                const touchEndY =
+                    event.changedTouches[0].clientY;
+
+
+                const differenceX =
+                    touchEndX - touchStartX;
+
+
+                const differenceY =
+                    touchEndY - touchStartY;
+
+
+                /* Horizontal swipe only */
+
+                if (
+                    Math.abs(differenceX) > 50 &&
+                    Math.abs(differenceX) > Math.abs(differenceY)
+                ) {
+
+                    resetZoom();
+
+
+                    if (differenceX < 0) {
+                        showProductImage(currentImageIndex + 1);
+                    } else {
+                        showProductImage(currentImageIndex - 1);
+                    }
+
+                }
+
+            }, { passive: true });
+
+
+
+            
+
+        /* =================================================
+           RELATED PRODUCTS TRANSPARENCY
+        ================================================= */
+
+        document.querySelectorAll("[data-related-image]").forEach(image => {
+
+            if (image.dataset.transparent === "true") {
+
+                image.classList.add(
+                    "has-transparent-background"
+                );
+
+            }
+
+        });
+
+
+
+        /* =================================================
+           SIZE / VARIANT SELECTION
+        ================================================= */
 
         const sizeButtons =
-            document.querySelectorAll('.roxx-size-btn');
-
-        const selectedSize =
-            document.getElementById('selectedSize');
+            document.querySelectorAll(".size-option");
 
         const selectedVariant =
-            document.getElementById('selectedVariant');
+            document.getElementById("selectedVariant");
 
-        const sizeHeading =
-            document.querySelector('.selector-heading span');
+        const addToCartButton =
+            document.getElementById("addToBagButton");
+
+        const sizeMessage =
+            document.getElementById("sizeMessage");
 
 
         sizeButtons.forEach(button => {
 
-            button.addEventListener('click', () => {
+            button.addEventListener("click", function () {
 
                 if (button.disabled) {
                     return;
@@ -884,37 +1464,288 @@
 
 
                 sizeButtons.forEach(item => {
+                    item.classList.remove("selected");
+                });
 
-                    item.classList.remove('selected');
 
-                    item.setAttribute(
-                        'aria-pressed',
-                        'false'
+                button.classList.add("selected");
+
+
+                if (selectedVariant) {
+
+                    selectedVariant.value =
+                        button.dataset.variantId || "";
+
+                }
+
+
+                if (addToCartButton) {
+                    addToCartButton.disabled = false;
+                }
+
+
+                if (sizeMessage) {
+
+                    sizeMessage.textContent =
+                        "SELECTED SIZE: " + button.dataset.size;
+
+                }
+
+            });
+
+        });
+
+
+
+        /* =================================================
+           QUANTITY CONTROL
+        ================================================= */
+
+        const quantityInput =
+            document.getElementById("productQuantity");
+
+        const decreaseQuantity =
+            document.getElementById("decreaseQuantity");
+
+        const increaseQuantity =
+            document.getElementById("increaseQuantity");
+
+
+        function updateQuantity(value) {
+
+            if (!quantityInput) {
+                return;
+            }
+
+
+            const minimum = 1;
+            const maximum = 99;
+
+
+            let quantity = parseInt(value, 10);
+
+
+            if (isNaN(quantity)) {
+                quantity = minimum;
+            }
+
+
+            quantity = Math.max(
+                minimum,
+                Math.min(maximum, quantity)
+            );
+
+
+            quantityInput.value = quantity;
+
+        }
+
+
+        decreaseQuantity?.addEventListener("click", function () {
+
+            const current =
+                parseInt(quantityInput.value, 10) || 1;
+
+
+            updateQuantity(current - 1);
+
+        });
+
+
+        increaseQuantity?.addEventListener("click", function () {
+
+            const current =
+                parseInt(quantityInput.value, 10) || 1;
+
+
+            updateQuantity(current + 1);
+
+        });
+
+
+
+        /* =================================================
+           ADD TO CART VALIDATION
+        ================================================= */
+
+        const addToCartForm =
+            document.getElementById("addToCartForm");
+
+
+        addToCartForm?.addEventListener("submit", function (event) {
+
+
+            if (!selectedVariant || !selectedVariant.value) {
+
+                event.preventDefault();
+
+
+                if (sizeMessage) {
+
+                    sizeMessage.textContent =
+                        "PLEASE SELECT A SIZE FIRST.";
+
+                }
+
+
+                return;
+
+            }
+
+
+            if (quantityInput) {
+
+                updateQuantity(quantityInput.value);
+
+            }
+
+
+            if (addToCartButton) {
+
+                addToCartButton.disabled = true;
+
+                addToCartButton.textContent =
+                    "ADDING TO CART...";
+
+            }
+
+        });
+
+
+
+        /* =================================================
+           SIZE GUIDE MODAL
+        ================================================= */
+
+        const sizeGuideButton =
+            document.getElementById("sizeGuideButton");
+
+        const sizeGuideModal =
+            document.getElementById("sizeGuideModal");
+
+        const closeSizeGuide =
+            document.getElementById("closeSizeGuide");
+
+
+        function openSizeGuide() {
+
+            if (!sizeGuideModal) {
+                return;
+            }
+
+
+            sizeGuideModal.classList.add("active");
+
+            sizeGuideModal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeSizeGuideModal() {
+
+            if (!sizeGuideModal) {
+                return;
+            }
+
+
+            sizeGuideModal.classList.remove("active");
+
+            sizeGuideModal.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        sizeGuideButton?.addEventListener(
+            "click",
+            openSizeGuide
+        );
+
+
+        closeSizeGuide?.addEventListener(
+            "click",
+            closeSizeGuideModal
+        );
+
+
+        sizeGuideModal?.addEventListener("click", function (event) {
+
+            if (event.target === sizeGuideModal) {
+
+                closeSizeGuideModal();
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeSizeGuideModal();
+
+            }
+
+        });
+
+
+
+        /* =================================================
+           SIZE GUIDE TABS
+        ================================================= */
+
+        const sizeTabs =
+            document.querySelectorAll(".size-guide-tab");
+
+        const sizePanels = {
+            chart: document.getElementById("sizeChartPanel"),
+            finder: document.getElementById("sizeFinderPanel")
+        };
+
+
+        sizeTabs.forEach(tab => {
+
+            tab.addEventListener("click", function () {
+
+                const selectedTab =
+                    tab.dataset.sizeTab;
+
+
+                sizeTabs.forEach(item => {
+
+                    item.classList.toggle(
+                        "active",
+                        item === tab
                     );
 
                 });
 
 
-                button.classList.add('selected');
+                Object.entries(sizePanels).forEach(([name, panel]) => {
 
-                button.setAttribute(
-                    'aria-pressed',
-                    'true'
-                );
-
-
-                selectedSize.value =
-                    button.dataset.size;
+                    if (!panel) {
+                        return;
+                    }
 
 
-                selectedVariant.value =
-                    button.dataset.variantId;
+                    panel.classList.toggle(
+                        "active",
+                        name === selectedTab
+                    );
 
-
-                sizeHeading.textContent =
-                    'SELECT SIZE';
-
-                sizeHeading.style.color = '';
+                });
 
             });
 
@@ -922,416 +1753,175 @@
 
 
 
-        // =========================================
-        // QUANTITY
-        // =========================================
+        /* =================================================
+           SIZE FINDER
+           No automatic size recommendation until fit data
+           has been confirmed.
+        ================================================= */
 
-        const qtyOutput =
-            document.getElementById('quantityValue');
+        const finderHeight =
+            document.getElementById("finderHeight");
 
-        const qtyInput =
-            document.getElementById('quantityInput');
+        const finderWeight =
+            document.getElementById("finderWeight");
 
-        const qtyMinus =
-            document.getElementById('qtyMinus');
-
-        const qtyPlus =
-            document.getElementById('qtyPlus');
-
-
-        let quantity = 1;
+        const finderResult =
+            document.getElementById("sizeFinderResult");
 
 
-        function updateQuantity() {
+        function validateFinderInputs() {
 
-            qtyOutput.textContent = quantity;
-
-            qtyInput.value = quantity;
-
-        }
-
-
-        qtyMinus.addEventListener('click', () => {
-
-            quantity = Math.max(
-                1,
-                quantity - 1
-            );
-
-            updateQuantity();
-
-        });
-
-
-        qtyPlus.addEventListener('click', () => {
-
-            quantity = Math.min(
-                20,
-                quantity + 1
-            );
-
-            updateQuantity();
-
-        });
-
-
-
-        // =========================================
-        // ADD TO CART VALIDATION
-        // =========================================
-
-        document
-            .getElementById('addToCartForm')
-            .addEventListener('submit', event => {
-
-
-                if (!selectedVariant.value) {
-
-                    event.preventDefault();
-
-                    sizeHeading.textContent =
-                        'PLEASE SELECT A SIZE';
-
-                    sizeHeading.style.color =
-                        '#a36f61';
-
-
-                    document
-                        .querySelector('.roxx-size-options')
-                        .scrollIntoView({
-
-                            behavior: 'smooth',
-
-                            block: 'center'
-
-                        });
-
-                }
-
-            });
-
-
-
-        // =========================================
-        // SIZE GUIDE MODAL
-        // =========================================
-
-        const modal =
-            document.getElementById('sizeGuideModal');
-
-        const openGuide =
-            document.getElementById('sizeGuideOpen');
-
-        const closeGuideButton =
-            document.getElementById('sizeGuideClose');
-
-
-        function closeGuide() {
-
-            modal.classList.remove('open');
-
-            modal.setAttribute(
-                'aria-hidden',
-                'true'
-            );
-
-            openGuide.focus();
-
-        }
-
-
-        openGuide.addEventListener('click', () => {
-
-            modal.classList.add('open');
-
-            modal.setAttribute(
-                'aria-hidden',
-                'false'
-            );
-
-            closeGuideButton.focus();
-
-        });
-
-
-        closeGuideButton.addEventListener(
-            'click',
-            closeGuide
-        );
-
-
-        modal.addEventListener('click', event => {
-
-            if (event.target === modal) {
-
-                closeGuide();
-
+            if (!finderHeight || !finderWeight || !finderResult) {
+                return;
             }
 
-        });
+
+            const height =
+                Number(finderHeight.value);
 
 
-        document.addEventListener('keydown', event => {
-
-            if (event.key === 'Escape') {
-
-                menuPanel.classList.remove('active');
-
-                if (modal.classList.contains('open')) {
-
-                    closeGuide();
-
-                }
-
-            }
-
-        });
+            const weight =
+                Number(finderWeight.value);
 
 
+            if (!finderHeight.value && !finderWeight.value) {
 
-        // =========================================
-        // ROXX FRONT / BACK GALLERY
-        // =========================================
-
-        const gallery =
-            document.querySelector('.roxx-product-gallery');
-
-        const mainProductImage =
-            document.getElementById('mainProductImage');
-
-        const backThumbnail =
-            document.getElementById('backThumbnail');
-
-        const backThumbnailImage =
-            document.getElementById('backThumbnailImage');
-
-        const zoomOverlay =
-            document.getElementById('roxxZoomOverlay');
-
-        const zoomClose =
-            document.getElementById('roxxZoomClose');
-
-        const zoomFront =
-            document.getElementById('roxxZoomFront');
-
-        const zoomBack =
-            document.getElementById('roxxZoomBack');
-
-        const zoomBackContainer =
-            document.getElementById('roxxZoomBackContainer');
-
-        const zoomScroll =
-            document.querySelector('.roxx-zoom-scroll');
-
-
-        const frontSrc =
-            gallery.dataset.frontSrc;
-
-        const backSrc =
-            gallery.dataset.backSrc;
-
-
-        let showingBack = false;
-
-
-
-        // =========================================
-        // SWITCH MAIN IMAGE
-        // =========================================
-
-        function switchProductImage(showBack) {
-
-            if (
-                !backSrc ||
-                !backThumbnailImage ||
-                !mainProductImage
-            ) {
+                finderResult.textContent =
+                    "ENTER YOUR HEIGHT AND WEIGHT TO CONTINUE.";
 
                 return;
 
             }
 
 
-            showingBack = showBack;
+            if (!finderHeight.value || !finderWeight.value) {
 
+                finderResult.textContent =
+                    "PLEASE ENTER BOTH HEIGHT AND WEIGHT.";
 
-            if (showBack) {
-
-                mainProductImage.src = backSrc;
-
-                mainProductImage.alt = 'Product Back';
-
-                backThumbnailImage.src = frontSrc;
-
-                backThumbnailImage.alt = 'Product Front';
-
-                backThumbnail.setAttribute(
-                    'aria-label',
-                    'Show front image'
-                );
-
-            } else {
-
-                mainProductImage.src = frontSrc;
-
-                mainProductImage.alt = 'Product Front';
-
-                backThumbnailImage.src = backSrc;
-
-                backThumbnailImage.alt = 'Product Back';
-
-                backThumbnail.setAttribute(
-                    'aria-label',
-                    'Show back image'
-                );
-
-            }
-
-        }
-
-
-
-        // =========================================
-        // THUMBNAIL CLICK
-        // =========================================
-
-        if (backThumbnail) {
-
-            backThumbnail.addEventListener(
-                'click',
-                function() {
-
-                    switchProductImage(!showingBack);
-
-                }
-            );
-
-        }
-
-
-
-        // =========================================
-        // OPEN ZOOM
-        // =========================================
-
-        function openProductZoom() {
-
-            if (!mainProductImage) {
                 return;
-            }
-
-
-            zoomFront.src = frontSrc;
-
-
-            if (backSrc) {
-
-                zoomBack.src = backSrc;
-
-                zoomBackContainer.style.display = 'flex';
-
-            } else {
-
-                zoomBackContainer.style.display = 'none';
 
             }
 
 
-            zoomOverlay.classList.add('active');
+            if (
+                height <= 0 ||
+                height > 250 ||
+                weight <= 0 ||
+                weight > 300
+            ) {
 
-            document.body.classList.add('roxx-zoom-open');
+                finderResult.textContent =
+                    "PLEASE ENTER VALID MEASUREMENTS.";
 
-            zoomScroll.scrollTop = 0;
-
-            zoomClose.focus();
-
-        }
-
-
-
-        // =========================================
-        // CLOSE ZOOM
-        // =========================================
-
-        function closeProductZoom() {
-
-            zoomOverlay.classList.remove('active');
-
-            document.body.classList.remove('roxx-zoom-open');
-
-            if (mainProductImage) {
-
-                mainProductImage.focus();
+                return;
 
             }
 
-        }
 
-
-
-        // =========================================
-        // MAIN IMAGE CLICK
-        // =========================================
-
-        if (mainProductImage) {
-
-            mainProductImage.addEventListener(
-                'click',
-                openProductZoom
-            );
+            finderResult.textContent =
+                "YOUR MEASUREMENTS HAVE BEEN ENTERED. " +
+                "SIZE RECOMMENDATIONS WILL BE ENABLED " +
+                "AFTER THE ROXX FIT DATA IS CONFIRMED.";
 
         }
 
 
+        finderHeight?.addEventListener(
+            "input",
+            validateFinderInputs
+        );
 
-        // =========================================
-        // CLOSE BUTTON
-        // =========================================
 
-        zoomClose.addEventListener(
-            'click',
-            closeProductZoom
+        finderWeight?.addEventListener(
+            "input",
+            validateFinderInputs
         );
 
 
 
-        // =========================================
-        // CLICK OUTSIDE
-        // =========================================
+        /* =================================================
+           STARFIELD
+        ================================================= */
 
-        zoomOverlay.addEventListener('click', function(event) {
+        const starfield =
+            document.getElementById("roxx-starfield");
 
-            if (event.target === zoomOverlay) {
 
-                closeProductZoom();
+        if (
+            starfield &&
+            !window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+
+
+            const fragment =
+                document.createDocumentFragment();
+
+
+            for (let i = 0; i < 160; i++) {
+
+                const star =
+                    document.createElement("span");
+
+
+                star.className = "roxx-star";
+
+
+                const angle =
+                    Math.random() * Math.PI * 2;
+
+
+                const distance =
+                    400 + Math.random() * 900;
+
+
+                star.style.setProperty(
+                    "--star-x",
+                    `${Math.cos(angle) * distance}px`
+                );
+
+
+                star.style.setProperty(
+                    "--star-y",
+                    `${Math.sin(angle) * distance}px`
+                );
+
+
+                star.style.animationDuration =
+                    `${1.5 + Math.random() * 3}s`;
+
+
+                star.style.animationDelay =
+                    `${Math.random() * 4}s`;
+
+
+                const size =
+                    1 + Math.random() * 2;
+
+
+                star.style.width =
+                    `${size}px`;
+
+
+                star.style.height =
+                    `${size}px`;
+
+
+                fragment.appendChild(star);
 
             }
 
-        });
+
+            starfield.appendChild(fragment);
+
+        }
 
 
-
-        // =========================================
-        // ESCAPE
-        // =========================================
-
-        document.addEventListener('keydown', function(event) {
-
-            if (
-                event.key === 'Escape' &&
-                zoomOverlay.classList.contains('active')
-            ) {
-
-                closeProductZoom();
-
-            }
-
-        });
-
+    });
 
     </script>
 
-
 </body>
-
 </html>

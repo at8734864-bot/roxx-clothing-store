@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block title %}Store Settings | ROXX Admin{% endblock %}
+{% block page_heading %}Store Settings{% endblock %}
+
+{% block content %}
+
+<style>
+.settings-page {
+    display: grid;
+    gap: 22px;
+}
+
+.settings-page .admin-panel {
+    padding: 25px;
+}
+
+.settings-heading {
+    margin-bottom: 22px;
+}
+
+.settings-heading h2 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.settings-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.settings-field.full {
+    grid-column: 1 / -1;
+}
+
+.settings-field label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-field input,
+.settings-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    background: #101010;
+    color: #fff;
+    outline: none;
+    font: inherit;
+}
+
+.settings-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.settings-field input:focus,
+.settings-field textarea:focus {
+    border-color: #888;
+}
+
+.settings-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.settings-toggle:last-child {
+    border-bottom: none;
+}
+
+.settings-toggle-info strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.settings-toggle-info span {
+    color: #888;
+    font-size: 12px;
+}
+
+.settings-toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: #fff;
+    cursor: pointer;
+}
+
+.intro-preview {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: #111;
+    border: 1px solid #333;
+    margin-bottom: 15px;
+}
+
+.settings-note {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 650px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-page .admin-panel {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="settings-page">
+
+    <div class="admin-page-intro">
+        <p>Manage your store payment, shipping and intro page settings.</p>
+    </div>
+
+    <form class="admin-form"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <!-- PAYMENT SETTINGS -->
+
+        <section class="admin-panel">
+
+            <div class="settings-heading">
+                <h2>Payment Settings</h2>
+                <p>Manage the payment methods available to customers.</p>
+            </div>
+
+            <div class="settings-toggle">
+                <div class="settings-toggle-info">
+                    <strong>Enable InstaPay</strong>
+                    <span>Allow customers to pay using InstaPay.</span>
+                </div>
+
+                <input type="checkbox"
+                       name="instapay_enabled"
+                       value="1"
+                       {% if values.get('instapay_enabled', '1') == '1' %}checked{% endif %}>
+            </div>
+
+            <div class="settings-toggle">
+                <div class="settings-toggle-info">
+                    <strong>Enable Cash on Delivery</strong>
+                    <span>Allow customers to pay when their order arrives.</span>
+                </div>
+
+                <input type="checkbox"
+                       name="cod_enabled"
+                       value="1"
+                       {% if values.get('cod_enabled', '0') == '1' %}checked{% endif %}>
+            </div>
+
+            <div class="settings-grid" style="margin-top: 22px;">
+
+                <div class="settings-field">
+                    <label>InstaPay Account Name</label>
+                    <input type="text"
+                           name="instapay_name"
+                           value="{{ values.get('instapay_name', '') }}"
+                           placeholder="Account holder name">
+                </div>
+
+                <div class="settings-field">
+                    <label>InstaPay Address</label>
+                    <input type="text"
+                           name="instapay_address"
+                           value="{{ values.get('instapay_address', '') }}"
+                           placeholder="InstaPay address">
+                </div>
+
+                <div class="settings-field full">
+                    <label>Payment Instructions</label>
+                    <textarea name="instapay_instructions"
+                              placeholder="Explain how customers should complete their payment...">{{ values.get('instapay_instructions', '') }}</textarea>
+                </div>
+
+                <!-- INSTAPAY QR CODE -->
+
+                <div class="settings-field full">
+                    <label>InstaPay QR Code</label>
+
+                    {% if values.get('instapay_qr') %}
+                        <img
+                            src="{{ url_for('static', filename=values.get('instapay_qr')) }}"
+                            alt="InstaPay QR Code"
+                            style="width: 190px; height: 190px; object-fit: contain; background: #fff; padding: 10px; border: 1px solid #333;"
+                        >
+                    {% else %}
+                        <p class="settings-note">
+                            No InstaPay QR code uploaded yet.
+                        </p>
+                    {% endif %}
+
+                    <input type="file"
+                           name="instapay_qr"
+                           accept=".jpg,.jpeg,.png,.webp">
+
+                    <span class="settings-note">
+                        Upload the QR code customers will scan to pay through InstaPay.
+                        Supported formats: JPG, JPEG, PNG and WEBP.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SHIPPING SETTINGS -->
+
+        <section class="admin-panel">
+
+            <div class="settings-heading">
+                <h2>Shipping Settings</h2>
+                <p>Configure shipping fees for each payment method.</p>
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="settings-field">
+                    <label>InstaPay Shipping Fee (EGP)</label>
+                    <input type="number"
+                           name="instapay_shipping_fee"
+                           min="0"
+                           step="0.01"
+                           value="{{ values.get('instapay_shipping_fee', '0') }}">
+                    <span class="settings-note">Set to 0 for free shipping.</span>
+                </div>
+
+                <div class="settings-field">
+                    <label>COD Shipping Fee (EGP)</label>
+                    <input type="number"
+                           name="cod_shipping_fee"
+                           min="0"
+                           step="0.01"
+                           value="{{ values.get('cod_shipping_fee', '') }}"
+                           placeholder="Enter COD shipping fee">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTRO SETTINGS -->
+
+        <section class="admin-panel">
+
+            <div class="settings-heading">
+                <h2>Intro Page</h2>
+                <p>Change the background image displayed on the ROXX intro page.</p>
+            </div>
+
+            {% if values.get('intro_background') %}
+
+                <img
+                    class="intro-preview"
+                    src="{{ url_for('static', filename=values.get('intro_background')) }}"
+                    alt="Current intro background">
+
+            {% else %}
+
+                <p class="settings-note">Currently using the default intro background.</p>
+
+            {% endif %}
+
+            <div class="settings-field">
+                <label>Upload New Background</label>
+
+                <input type="file"
+                       name="intro_background"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <span class="settings-note">
+                    Supported formats: JPG, JPEG, PNG and WEBP.
+                    Uploading a new image will replace the current intro background.
+                </span>
+            </div>
+
+        </section>
+        <!-- ROXX MEDIA PLAYER SETTINGS -->
+
+        <section class="admin-panel">
+
+            <div class="settings-heading">
+                <h2>ROXX Media Player</h2>
+                <p>Manage the image or video displayed inside the ROXX Media Player on the Shop page.</p>
+            </div>
+
+            {% if values.get('shop_media_path') %}
+
+                {% if values.get('shop_media_type') == 'video' %}
+
+                    <video
+                        class="intro-preview"
+                        controls
+                        preload="metadata">
+                        <source
+                            src="{{ url_for('static', filename=values.get('shop_media_path')) }}"
+                            type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+
+                {% else %}
+
+                    <img
+                        class="intro-preview"
+                        src="{{ url_for('static', filename=values.get('shop_media_path')) }}"
+                        alt="Current ROXX Media Player media">
+
+                {% endif %}
+
+                <button
+                    type="submit"
+                    name="remove_shop_media"
+                    value="1"
+                    class="admin-btn"
+                    style="margin-bottom: 20px; background: #292929; color: #fff;"
+                    onclick="return confirm('Are you sure you want to remove the current media?');">
+                    Remove Current Media
+                </button>
+
+            {% else %}
+
+                <p class="settings-note">
+                    No media uploaded. The default ROXX placeholder will be displayed.
+                </p>
+
+            {% endif %}
+
+            <div class="settings-field">
+                <label>Upload New Image or Video</label>
+
+                <input
+                    type="file"
+                    name="shop_media"
+                    accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+
+                <span class="settings-note">
+                    Supported images: JPG, PNG and WEBP.
+                    Supported videos: MP4 and WEBM.
+                    Uploading new media will replace the current media.
+                </span>
+            </div>
+
+        </section>
+        <div class="settings-actions">
+            <button type="submit" class="admin-btn">
+                Save Settings
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

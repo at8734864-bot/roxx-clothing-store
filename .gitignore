@@ -1,6 +1,24 @@
+# Python
 __pycache__/
-*.pyc
-roxx.db
-static/images/uploads/
+*.py[cod]
 .venv/
+venv/
+
+# Environment variables
 .env
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# User uploads
+static/images/uploads/
+
+# Editor settings
+.vscode/

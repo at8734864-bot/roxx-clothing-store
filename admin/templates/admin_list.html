@@ -1,0 +1,1254 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | ROXX Admin{% endblock %}
+{% block page_heading %}{{ title }}{% endblock %}
+
+{% block content %}
+
+{% if active_page == "orders" %}
+
+<style>
+/* ORDERS PAGE */
+
+.orders-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.orders-intro p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.orders-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.orders-stat {
+    min-height: 125px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.orders-stat-label {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.orders-stat-value {
+    display: block;
+    margin-top: 18px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.orders-panel {
+    border: 1px solid #252525;
+    border-radius: 15px;
+    background: #101010;
+    overflow: hidden;
+}
+
+.orders-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px;
+    border-bottom: 1px solid #252525;
+}
+
+.orders-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.orders-search,
+.orders-filter {
+    min-height: 40px;
+    padding: 0 13px;
+    color: #fff;
+    background: #090909;
+    border: 1px solid #303030;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.orders-search {
+    width: 230px;
+}
+
+.orders-filter {
+    min-width: 145px;
+}
+
+.orders-search:focus,
+.orders-filter:focus {
+    border-color: #888;
+}
+
+.orders-filter option {
+    background: #111;
+}
+
+.orders-count {
+    color: #777;
+    font-size: 11px;
+}
+
+.orders-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.orders-table th {
+    padding: 16px 18px;
+    color: #777;
+    background: #0c0c0c;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.orders-table td {
+    padding: 17px 18px;
+    border-top: 1px solid #202020;
+    color: #ccc;
+    font-size: 12px;
+}
+
+.orders-table tbody tr {
+    transition: background .2s ease;
+}
+
+.orders-table tbody tr:hover {
+    background: rgba(255,255,255,.035);
+}
+
+.order-number {
+    color: #fff;
+    font-weight: 800;
+}
+
+.order-customer {
+    color: #fff;
+    font-weight: 600;
+}
+
+.order-email {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 10px;
+}
+
+.order-status {
+    display: inline-flex;
+    padding: 6px 10px;
+    border: 1px solid #333;
+    border-radius: 30px;
+    color: #ddd;
+    font-size: 10px;
+    text-transform: capitalize;
+}
+
+.order-payment {
+    color: #aaa;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.order-view-btn,
+.order-save-btn {
+    padding: 8px 11px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.order-view-btn:hover,
+.order-save-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.order-status-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.order-status-form select {
+    max-width: 115px;
+    padding: 8px;
+    color: #fff;
+    background: #090909;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 10px;
+}
+
+.orders-empty {
+    padding: 45px !important;
+    text-align: center;
+    color: #777 !important;
+}
+
+/* ORDER DETAILS MODAL */
+
+.order-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(8px);
+}
+
+.order-modal.active {
+    display: flex;
+}
+
+.order-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border: 1px solid #333;
+    border-radius: 15px;
+    background: #101010;
+    box-sizing: border-box;
+}
+
+.order-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #292929;
+}
+
+.order-modal-header h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 20px;
+}
+
+.order-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #333;
+    border-radius: 7px;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.order-detail-section {
+    margin-top: 23px;
+}
+
+.order-detail-section h3 {
+    margin: 0 0 13px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.order-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.order-detail-item {
+    padding: 13px;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    background: #0b0b0b;
+    min-width: 0;
+}
+
+.order-detail-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: #777;
+    font-size: 10px;
+}
+
+.order-detail-item strong {
+    color: #eee;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-items-table th,
+.order-items-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #292929;
+    text-align: left;
+    font-size: 11px;
+}
+
+.order-items-table th {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.order-items-table td {
+    color: #ddd;
+}
+
+.order-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    color: #999;
+    font-size: 12px;
+}
+
+.order-total-row.final {
+    margin-top: 8px;
+    padding-top: 17px;
+    border-top: 1px solid #333;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.order-notes {
+    padding: 13px;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    color: #ccc;
+    background: #0b0b0b;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+    .orders-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .orders-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .orders-stat {
+        min-height: 105px;
+        padding: 15px;
+    }
+
+    .orders-stat-value {
+        font-size: 24px;
+    }
+
+    .orders-toolbar {
+        align-items: stretch;
+    }
+
+    .orders-toolbar-left {
+        width: 100%;
+    }
+
+    .orders-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .orders-filter {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .order-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-modal-content {
+        padding: 17px;
+    }
+}
+</style>
+
+<div class="orders-intro">
+    <p>{{ description }}</p>
+</div>
+
+<!-- STATISTICS -->
+
+<div class="orders-stats">
+
+    <div class="orders-stat">
+        <div class="orders-stat-label">Total Orders</div>
+        <strong class="orders-stat-value">{{ total_orders }}</strong>
+    </div>
+
+    <div class="orders-stat">
+        <div class="orders-stat-label">New Orders</div>
+        <strong class="orders-stat-value">{{ new_orders }}</strong>
+    </div>
+
+    <div class="orders-stat">
+        <div class="orders-stat-label">Processing</div>
+        <strong class="orders-stat-value">{{ processing_orders }}</strong>
+    </div>
+
+    <div class="orders-stat">
+        <div class="orders-stat-label">Completed</div>
+        <strong class="orders-stat-value">{{ completed_orders }}</strong>
+    </div>
+
+</div>
+
+<!-- ORDERS TABLE -->
+
+<section class="orders-panel">
+
+    <div class="orders-toolbar">
+
+        <div class="orders-toolbar-left">
+
+            <input
+                type="search"
+                class="orders-search"
+                id="ordersSearch"
+                placeholder="Search orders, customers..."
+            >
+
+            <select class="orders-filter" id="statusFilter">
+                <option value="">All Statuses</option>
+
+                {% for status in order_statuses %}
+                <option value="{{ status }}">
+                    {{ status|title }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <select class="orders-filter" id="paymentFilter">
+                <option value="">All Payments</option>
+
+                {% for order in orders %}
+                    {% if order.payment_status %}
+                    <option value="{{ order.payment_status|lower }}">
+                        {{ order.payment_status|title }}
+                    </option>
+                    {% endif %}
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <span class="orders-count" id="ordersCount">
+            {{ orders|length }} orders
+        </span>
+
+    </div>
+
+    <div class="orders-table-wrap">
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody id="ordersTableBody">
+
+                {% for order in orders %}
+
+                <tr
+                    class="order-row"
+                    data-status="{{ (order.status or 'new')|lower }}"
+                    data-payment="{{ (order.payment_status or '')|lower }}"
+                    data-search="{{ (order.order_number|string ~ ' ' ~ order.customer_name ~ ' ' ~ (order.customer_email or '') ~ ' ' ~ (order.customer_phone or ''))|lower }}"
+                >
+
+                    <td>
+                        <span class="order-number">
+                            #{{ order.order_number }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="order-customer">
+                            {{ order.customer_name }}
+                        </span>
+
+                        <span class="order-email">
+                            {{ order.customer_email or "No email" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ order.created_at.strftime("%d %b %Y") if order.created_at else "—" }}
+                    </td>
+
+                    <td>
+                        {{ "%.2f"|format(order.total|float) }} EGP
+                    </td>
+
+                    <td>
+                        <span class="order-payment">
+                            {{ order.payment_method or "—" }}
+                            <br>
+                            {{ order.payment_status or "Pending" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="order-status">
+                            {{ order.status or "New" }}
+                        </span>
+                    </td>
+
+                    <!-- ORDER DETAILS BUTTON -->
+
+                    <td>
+
+                        {% set order_data = namespace(items=[]) %}
+
+                        {% for item in order.items %}
+                            {% set order_data.items = order_data.items + [{
+                                'name': item.product_name,
+                                'size': item.size or '—',
+                                'color': item.color or '—',
+                                'quantity': item.quantity,
+                                'price': item.unit_price|float,
+                                'total': item.line_total|float
+                            }] %}
+                        {% endfor %}
+
+                        {% set details = {
+                            'number': order.order_number,
+                            'name': order.customer_name,
+                            'email': order.customer_email or '',
+                            'phone': order.customer_phone or '',
+                            'governorate': order.governorate or '',
+                            'city': order.city or '',
+                            'address': order.address or '',
+                            'postal_code': order.postal_code or '',
+                            'country': order.country or '',
+                            'date': order.created_at.strftime('%d %b %Y %H:%M') if order.created_at else '',
+                            'payment_method': order.payment_method or '',
+                            'payment_status': order.payment_status or '',
+                            'status': order.status or '',
+                            'subtotal': order.subtotal|float,
+                            'shipping': order.shipping_fee|float,
+                            'total': order.total|float,
+                            'notes': order.notes or '',
+                            'reference': order.payment.transfer_reference if order.payment else '',
+                            'payment_note': order.payment.admin_note if order.payment else '',
+                            'items': order_data.items
+                        } %}
+
+                        <button
+                            type="button"
+                            class="order-view-btn"
+                            data-order="{{ details|tojson|forceescape }}"
+                        >
+                            View
+                        </button>
+
+                    </td>
+
+                    <!-- UPDATE ORDER STATUS -->
+
+                    <td>
+
+                        <form
+                            class="order-status-form"
+                            method="post"
+                            action="{{ url_for('admin_update_order', order_id=order.id) }}"
+                        >
+
+                            <select name="status">
+
+                                {% for status in order_statuses %}
+                                <option
+                                    value="{{ status }}"
+                                    {% if (order.status or 'new')|lower == status %}selected{% endif %}
+                                >
+                                    {{ status|title }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit" class="order-save-btn">
+                                Save
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="orders-empty">
+                        No orders found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ORDER DETAILS MODAL -->
+
+<div class="order-modal" id="orderModal">
+
+    <div class="order-modal-content">
+
+        <div class="order-modal-header">
+
+            <h2 id="modalOrderTitle">Order Details</h2>
+
+            <button
+                type="button"
+                class="order-modal-close"
+                id="closeOrderModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="order-detail-section">
+
+            <h3>Customer Information</h3>
+
+            <div class="order-detail-grid">
+
+                <div class="order-detail-item">
+                    <span>Customer</span>
+                    <strong id="detailName"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Email</span>
+                    <strong id="detailEmail"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Phone</span>
+                    <strong id="detailPhone"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Order Date</span>
+                    <strong id="detailDate"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SHIPPING ADDRESS -->
+
+        <div class="order-detail-section">
+
+            <h3>Shipping Address</h3>
+
+            <div class="order-detail-grid">
+
+                <div class="order-detail-item">
+                    <span>Governorate</span>
+                    <strong id="detailGovernorate"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>City</span>
+                    <strong id="detailCity"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Address</span>
+                    <strong id="detailAddress"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Postal Code / Country</span>
+                    <strong id="detailPostal"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDERED PRODUCTS -->
+
+        <div class="order-detail-section">
+
+            <h3>Ordered Products</h3>
+
+            <div class="orders-table-wrap">
+
+                <table class="order-items-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Size</th>
+                            <th>Color</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="detailItems"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENT INFORMATION -->
+
+        <div class="order-detail-section">
+
+            <h3>Payment Information</h3>
+
+            <div class="order-detail-grid">
+
+                <div class="order-detail-item">
+                    <span>Payment Method</span>
+                    <strong id="detailMethod"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Payment Status</span>
+                    <strong id="detailPaymentStatus"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Transfer Reference</span>
+                    <strong id="detailReference"></strong>
+                </div>
+
+                <div class="order-detail-item">
+                    <span>Payment Note</span>
+                    <strong id="detailPaymentNote"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="order-detail-section">
+
+            <h3>Order Summary</h3>
+
+            <div class="order-total-row">
+                <span>Subtotal</span>
+                <strong id="detailSubtotal"></strong>
+            </div>
+
+            <div class="order-total-row">
+                <span>Shipping</span>
+                <strong id="detailShipping"></strong>
+            </div>
+
+            <div class="order-total-row final">
+                <span>Total</span>
+                <strong id="detailTotal"></strong>
+            </div>
+
+        </div>
+
+        <!-- ORDER NOTES -->
+
+        <div class="order-detail-section" id="orderNotesSection">
+
+            <h3>Order Notes</h3>
+
+            <div class="order-notes" id="detailNotes"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+
+    const search = document.getElementById("ordersSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const paymentFilter = document.getElementById("paymentFilter");
+
+    const rows = Array.from(
+        document.querySelectorAll(".order-row")
+    );
+
+    const count = document.getElementById("ordersCount");
+
+    // FILTER ORDERS
+
+    function filterOrders() {
+
+        const query = search.value.toLowerCase().trim();
+        const status = statusFilter.value.toLowerCase();
+        const payment = paymentFilter.value.toLowerCase();
+
+        let visible = 0;
+
+        rows.forEach(row => {
+
+            const matchesSearch =
+                row.dataset.search.includes(query);
+
+            const matchesStatus =
+                !status || row.dataset.status === status;
+
+            const matchesPayment =
+                !payment || row.dataset.payment === payment;
+
+            const show =
+                matchesSearch &&
+                matchesStatus &&
+                matchesPayment;
+
+            row.style.display = show ? "" : "none";
+
+            if (show) visible++;
+
+        });
+
+        count.textContent = visible + " orders";
+
+    }
+
+    search.addEventListener("input", filterOrders);
+    statusFilter.addEventListener("change", filterOrders);
+    paymentFilter.addEventListener("change", filterOrders);
+
+    // REMOVE DUPLICATE PAYMENT OPTIONS
+
+    const seenPayments = new Set();
+
+    Array.from(paymentFilter.options).forEach(option => {
+
+        if (!option.value) return;
+
+        if (seenPayments.has(option.value)) {
+            option.remove();
+        } else {
+            seenPayments.add(option.value);
+        }
+
+    });
+
+    // ORDER DETAILS MODAL
+
+    const modal = document.getElementById("orderModal");
+
+    const closeButton = document.getElementById(
+        "closeOrderModal"
+    );
+
+    function setText(id, value) {
+
+        document.getElementById(id).textContent =
+            value === null ||
+            value === undefined ||
+            value === ""
+                ? "—"
+                : value;
+
+    }
+
+    document.querySelectorAll(".order-view-btn").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            let order;
+
+            try {
+
+                order = JSON.parse(this.dataset.order);
+
+            } catch (error) {
+
+                console.error(
+                    "Could not read order details",
+                    error
+                );
+
+                return;
+
+            }
+
+            setText(
+                "modalOrderTitle",
+                "Order #" + order.number
+            );
+
+            setText("detailName", order.name);
+            setText("detailEmail", order.email);
+            setText("detailPhone", order.phone);
+            setText("detailDate", order.date);
+
+            setText(
+                "detailGovernorate",
+                order.governorate
+            );
+
+            setText("detailCity", order.city);
+            setText("detailAddress", order.address);
+
+            setText(
+                "detailPostal",
+                [
+                    order.postal_code,
+                    order.country
+                ].filter(Boolean).join(" / ")
+            );
+
+            setText("detailMethod", order.payment_method);
+            setText(
+                "detailPaymentStatus",
+                order.payment_status
+            );
+
+            setText("detailReference", order.reference);
+            setText("detailPaymentNote", order.payment_note);
+
+            setText(
+                "detailSubtotal",
+                Number(order.subtotal).toFixed(2) + " EGP"
+            );
+
+            setText(
+                "detailShipping",
+                Number(order.shipping).toFixed(2) + " EGP"
+            );
+
+            setText(
+                "detailTotal",
+                Number(order.total).toFixed(2) + " EGP"
+            );
+
+            // NOTES
+
+            const notesSection = document.getElementById(
+                "orderNotesSection"
+            );
+
+            if (order.notes) {
+
+                setText("detailNotes", order.notes);
+                notesSection.style.display = "";
+
+            } else {
+
+                notesSection.style.display = "none";
+
+            }
+
+            // PRODUCTS
+
+            const itemsBody = document.getElementById(
+                "detailItems"
+            );
+
+            itemsBody.replaceChildren();
+
+            if (!order.items || order.items.length === 0) {
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 5;
+                cell.textContent =
+                    "No product details available.";
+
+                row.appendChild(cell);
+                itemsBody.appendChild(row);
+
+            } else {
+
+                order.items.forEach(item => {
+
+                    const row = document.createElement("tr");
+
+                    [
+                        item.name,
+                        item.size,
+                        item.color,
+                        item.quantity,
+                        Number(item.total).toFixed(2) + " EGP"
+                    ].forEach(value => {
+
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value ?? "—";
+
+                        row.appendChild(cell);
+
+                    });
+
+                    itemsBody.appendChild(row);
+
+                });
+
+            }
+
+            modal.classList.add("active");
+
+        });
+
+    });
+
+    // CLOSE MODAL
+
+    function closeModal() {
+
+        modal.classList.remove("active");
+
+    }
+
+    closeButton.addEventListener(
+        "click",
+        closeModal
+    );
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeModal();
+        }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    });
+
+})();
+</script>
+
+{% else %}
+
+<!-- GENERAL ADMIN TABLE: PRODUCTS / CUSTOMERS / OTHER PAGES -->
+
+<div class="admin-page-intro">
+
+    <div>
+        <p>{{ description }}</p>
+    </div>
+
+    {% if action_url %}
+
+    <div class="admin-actions">
+
+        <a class="admin-btn" href="{{ action_url }}">
+            ＋ {{ action_label }}
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% if columns %}
+
+<section class="admin-panel">
+
+    <div class="admin-toolbar">
+
+        <span class="admin-muted">
+            {{ rows|length }} records
+        </span>
+
+        <input
+            class="admin-search"
+            id="tableSearch"
+            placeholder="Search this table..."
+        >
+
+    </div>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table" id="dataTable">
+
+            <thead>
+
+                <tr>
+
+                    {% for col in columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                <tr>
+
+                    {% for cell in row %}
+                    <td>{{ cell|safe }}</td>
+                    {% endfor %}
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        class="admin-empty"
+                        colspan="{{ columns|length }}"
+                    >
+                        No records found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="admin-panel">
+
+    <p class="admin-muted">
+        {{ empty_message }}
+    </p>
+
+</section>
+
+{% endif %}
+
+<script>
+
+const q = document.getElementById("tableSearch");
+
+if (q) {
+
+    q.addEventListener("input", () => {
+
+        const value = q.value.toLowerCase();
+
+        document.querySelectorAll(
+            "#dataTable tbody tr"
+        ).forEach(row => {
+
+            row.style.display =
+                row.innerText.toLowerCase().includes(value)
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+}
+
+</script>
+
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

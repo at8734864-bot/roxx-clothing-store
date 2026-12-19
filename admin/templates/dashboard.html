@@ -1,0 +1,475 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | ROXX Admin{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   ROXX OVERVIEW — GLASS DASHBOARD
+========================================== */
+
+.admin-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-stats .admin-stat {
+    position: relative;
+    min-width: 0;
+    min-height: 135px;
+    padding: 21px;
+
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition: .3s ease;
+}
+
+.admin-stats .admin-stat:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+.admin-stats .admin-stat-label {
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.admin-stats .admin-stat-value {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.admin-stats .admin-stat-note {
+    color: rgba(255,255,255,.48);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   GLASS PANELS
+========================================== */
+
+.admin-panel {
+    background: rgba(255, 255, 255, 0.035) !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 16px !important;
+
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+
+    overflow: hidden;
+
+    margin-bottom: 16px !important;
+}
+
+.admin-panel-heading {
+    padding-bottom: 14px;
+}
+
+
+/* ==========================================
+   GLOBAL ORDERS
+========================================== */
+
+.globe-panel {
+    padding: 20px;
+}
+
+.globe-panel .globe-stage {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    width: 100%;
+    min-height: 360px !important;
+    height: 360px !important;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+}
+
+.globe-panel .globe-stage iframe {
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+
+    height: 360px !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.globe-panel .admin-footnote {
+    margin-top: 10px;
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(255,255,255,.10);
+
+    color: rgba(255,255,255,.45);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   RECENT ORDERS
+========================================== */
+
+.recent-orders-panel {
+    padding: 20px;
+}
+
+.recent-orders-panel .admin-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.recent-orders-panel .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-orders-panel .admin-table th {
+    background: rgba(255,255,255,.035);
+    color: rgba(255,255,255,.55);
+}
+
+.recent-orders-panel .admin-table td,
+.recent-orders-panel .admin-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.recent-orders-panel .admin-table tbody tr:hover {
+    background: rgba(255,255,255,.035);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .globe-panel .globe-stage,
+    .globe-panel .globe-stage iframe {
+        height: 340px !important;
+        min-height: 340px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stats .admin-stat {
+        min-height: 120px;
+    }
+
+    .globe-panel,
+    .recent-orders-panel {
+        padding: 14px;
+    }
+
+    .globe-panel .globe-stage,
+    .globe-panel .globe-stage iframe {
+        height: 280px !important;
+        min-height: 280px !important;
+    }
+}
+</style>
+
+
+<!-- STATISTICS -->
+
+<div class="admin-stats">
+
+    <div class="admin-stat">
+        <div class="admin-stat-label">Total Products</div>
+        <div class="admin-stat-value">{{ total_products|default(0) }}</div>
+        <div class="admin-stat-note">Products in your store</div>
+    </div>
+
+    <div class="admin-stat">
+        <div class="admin-stat-label">Total Orders</div>
+        <div class="admin-stat-value">{{ total_orders|default(0) }}</div>
+        <div class="admin-stat-note">{{ new_orders|default(0) }} new or pending</div>
+    </div>
+
+    <div class="admin-stat">
+        <div class="admin-stat-label">Total Customers</div>
+        <div class="admin-stat-value">{{ total_customers|default(0) }}</div>
+        <div class="admin-stat-note">Registered customers</div>
+    </div>
+
+    <div class="admin-stat">
+        <div class="admin-stat-label">Paid Revenue</div>
+        <div class="admin-stat-value">{{ paid_revenue|default(0) }} EGP</div>
+        <div class="admin-stat-note">Confirmed paid orders</div>
+    </div>
+
+</div>
+
+
+<!-- GLOBAL ORDERS -->
+
+<section class="admin-panel globe-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+            <h2>Global Orders</h2>
+            <p class="admin-muted">
+                Live view of recorded order locations around the world.
+            </p>
+        </div>
+
+        <span class="admin-status status-active">
+            LIVE
+        </span>
+
+    </div>
+
+    <div class="globe-stage">
+
+        <iframe
+            id="roxx-live-globe"
+            src="{{ url_for('static', filename='live-globe.html') }}"
+            title="ROXX Live Orders Globe"
+            loading="eager">
+        </iframe>
+
+    </div>
+
+    <div class="admin-footnote">
+        The globe displays orders with saved location coordinates.
+        New orders are checked automatically while this dashboard is open.
+    </div>
+
+</section>
+
+
+<!-- RECENT ORDERS -->
+
+<section class="admin-panel recent-orders-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+            <h2>Recent Orders</h2>
+            <p class="admin-muted">
+                Latest orders received by your store.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin_orders') }}" class="admin-btn secondary">
+            ALL ORDERS
+        </a>
+
+    </div>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in recent_orders %}
+
+                <tr>
+
+                    <td>
+                        #{{ order.order_number|default(order.id) }}
+                    </td>
+
+                    <td>
+                        {{ order.customer_name|default('—') }}
+                    </td>
+
+                    <td>
+                        {{ order.created_at|default('—') }}
+                    </td>
+
+                    <td>
+                        <span class="admin-status status-{{ order.status|default('new')|lower }}">
+                            {{ order.status|default('New') }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ order.total|default(0) }} EGP
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="admin-empty">
+                        No orders yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+(function () {
+
+    const globeFrame = document.getElementById("roxx-live-globe");
+
+    if (!globeFrame) return;
+
+    let knownOrders = new Set();
+    let firstLoad = true;
+    let requestRunning = false;
+
+    async function checkOrders() {
+
+        if (requestRunning) return;
+
+        requestRunning = true;
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('admin_live_orders') }}",
+                {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not load live orders");
+            }
+
+            const orders = await response.json();
+
+            if (!Array.isArray(orders)) return;
+
+            const globeWindow = globeFrame.contentWindow;
+
+            if (
+                !globeWindow ||
+                !globeWindow.LiveGlobe ||
+                typeof globeWindow.LiveGlobe.newOrder !== "function"
+            ) {
+                return;
+            }
+
+            if (firstLoad) {
+
+                orders.forEach(function (order) {
+                    knownOrders.add(String(order.id));
+                });
+
+                firstLoad = false;
+                return;
+            }
+
+            orders.forEach(function (order) {
+
+                const orderId = String(order.id);
+
+                if (knownOrders.has(orderId)) return;
+
+                knownOrders.add(orderId);
+
+                if (
+                    typeof order.lat === "number" &&
+                    typeof order.lng === "number"
+                ) {
+
+                    globeWindow.LiveGlobe.newOrder({
+                        lat: order.lat,
+                        lng: order.lng
+                    });
+
+                }
+
+            });
+
+        } catch (error) {
+
+            console.error("ROXX Live Globe:", error);
+
+        } finally {
+
+            requestRunning = false;
+
+        }
+
+    }
+
+    globeFrame.addEventListener("load", function () {
+        checkOrders();
+    });
+
+    checkOrders();
+
+    setInterval(checkOrders, 5000);
+
+})();
+</script>
+
+{% endblock %}

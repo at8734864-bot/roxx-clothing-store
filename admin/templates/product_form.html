@@ -1,0 +1,1044 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | ROXX Admin{% endblock %}
+{% block page_heading %}{{ heading }}{% endblock %}
+
+{% block content %}
+
+<style>
+.product-editor {
+    display: grid;
+    gap: 22px;
+}
+
+.product-editor .admin-panel {
+    padding: 25px;
+}
+
+.product-editor .admin-panel-heading {
+    margin-bottom: 22px;
+}
+
+.editor-section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.editor-section-description {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.editor-field.full {
+    grid-column: 1 / -1;
+}
+
+.editor-field label {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.editor-field input:not([type="checkbox"]):not([type="file"]),
+.editor-field select,
+.editor-field textarea {
+    width: 100%;
+    min-height: 45px;
+    background: #101010;
+    border: 1px solid #303030;
+    border-radius: 7px;
+    color: #fff;
+    padding: 12px;
+    outline: none;
+    font: inherit;
+}
+
+.editor-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.editor-field input:focus,
+.editor-field select:focus,
+.editor-field textarea:focus {
+    border-color: #fff;
+}
+
+.editor-muted {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* STATUS */
+
+.editor-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.editor-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #ddd;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.editor-checkbox input {
+    accent-color: #fff;
+    width: 16px;
+    height: 16px;
+}
+
+/* IMAGES */
+
+.image-upload-box {
+    border: 1px dashed #444;
+    border-radius: 9px;
+    padding: 25px;
+    background: #101010;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.image-upload-box:hover {
+    border-color: #fff;
+}
+
+.image-upload-box strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 7px;
+}
+
+.image-upload-box span {
+    color: #777;
+    font-size: 11px;
+}
+
+.image-upload-box input {
+    display: none;
+}
+
+.image-selection-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.image-selection-count {
+    color: #fff;
+    font-weight: 700;
+}
+
+.image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.image-preview-card {
+    position: relative;
+    aspect-ratio: 1;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.image-preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-preview-card .image-number {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 7px;
+    background: rgba(0,0,0,.8);
+    color: #fff;
+    font-size: 10px;
+    text-align: center;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(0,0,0,.85);
+    color: #fff;
+    font-size: 17px;
+    line-height: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.remove-image-btn:hover {
+    background: #b42323;
+    border-color: #b42323;
+}
+
+.existing-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.existing-image {
+    position: relative;
+    width: 95px;
+    height: 95px;
+    border: 1px solid #333;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #111;
+}
+
+.existing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.delete-existing-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(0,0,0,.85);
+    color: #fff;
+    font-size: 17px;
+    line-height: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.delete-existing-image:hover {
+    background: #b42323;
+    border-color: #b42323;
+}
+
+.delete-existing-image:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.existing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* VARIANTS */
+
+.variant-table-wrapper {
+    overflow-x: auto;
+}
+
+.variant-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.variant-table th {
+    text-align: left;
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 9px;
+    border-bottom: 1px solid #333;
+}
+
+.variant-table td {
+    padding: 9px;
+    border-bottom: 1px solid #252525;
+}
+
+.variant-table input {
+    width: 100%;
+    min-width: 85px;
+    background: #101010;
+    border: 1px solid #303030;
+    border-radius: 5px;
+    color: #fff;
+    padding: 10px;
+    outline: none;
+}
+
+.variant-table input:focus {
+    border-color: #fff;
+}
+
+.variant-delete {
+    width: 32px;
+    height: 32px;
+    background: #211111;
+    border: 1px solid #472222;
+    color: #ff7777;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-variant-btn {
+    margin-top: 16px;
+    background: #181818;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.add-variant-btn:hover {
+    background: #292929;
+}
+
+/* ACTIONS */
+
+.editor-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.editor-actions-right {
+    display: flex;
+    gap: 10px;
+}
+
+.editor-back {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.editor-back:hover {
+    color: #fff;
+}
+
+@media(max-width: 650px) {
+    .editor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-field.full {
+        grid-column: auto;
+    }
+
+    .product-editor .admin-panel {
+        padding: 17px;
+    }
+}
+</style>
+
+
+<div class="product-editor">
+
+    <div class="admin-page-intro">
+        <div>
+            <p>
+                Manage product information, images, pricing,
+                colors, sizes and inventory.
+            </p>
+        </div>
+
+        <a class="admin-btn secondary"
+           href="{{ url_for('admin_products') }}">
+            ← Back to products
+        </a>
+    </div>
+
+
+    <form class="admin-form"
+          method="post"
+          enctype="multipart/form-data"
+          id="productForm">
+
+        <!-- PRODUCT INFORMATION -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 class="editor-section-title">
+                        Product information
+                    </h2>
+
+                    <p class="editor-section-description">
+                        Basic details and product description.
+                    </p>
+                </div>
+            </div>
+
+            <div class="editor-grid">
+
+                <div class="editor-field">
+                    <label>Product name *</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                        placeholder="Enter product name"
+                        value="{{ product.name if product else '' }}"
+                    >
+                </div>
+
+                <div class="editor-field">
+                    <label>Category</label>
+
+                    <select name="category_id">
+                        <option value="">No category</option>
+
+                        {% for c in categories %}
+                        <option
+                            value="{{ c.id }}"
+                            {% if product and product.category_id == c.id %}
+                            selected
+                            {% endif %}
+                        >
+                            {{ c.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="editor-field">
+                    <label>Price (EGP) *</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="price"
+                        required
+                        placeholder="0.00"
+                        value="{{ product.price if product else '' }}"
+                    >
+                </div>
+
+                <div class="editor-field">
+                    <label>Compare-at price (EGP)</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="compare_at_price"
+                        placeholder="Optional"
+                        value="{{ product.compare_at_price if product and product.compare_at_price else '' }}"
+                    >
+                </div>
+
+                <div class="editor-field full">
+                    <label>Description</label>
+
+                    <textarea
+                        name="description"
+                        placeholder="Write product description..."
+                    >{{ product.description if product and product.description else '' }}</textarea>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT IMAGES -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 class="editor-section-title">
+                        Product images
+                    </h2>
+
+                    <p class="editor-section-description">
+                        Upload multiple product photos.
+                    </p>
+                </div>
+            </div>
+
+            <label class="image-upload-box">
+
+                <strong>Click to upload product images</strong>
+
+                <span>
+                    PNG, JPG, JPEG, WEBP or GIF — Multiple files supported
+                </span>
+
+                <input
+                    type="file"
+                    name="images"
+                    id="productImages"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    multiple
+                >
+
+            </label>
+
+            <div class="image-selection-info">
+                <span>Selected new images</span>
+
+                <span class="image-selection-count" id="imageCount">
+                    0 images
+                </span>
+            </div>
+
+            <div class="image-preview-grid" id="imagePreview"></div>
+
+            {% if product and product.images %}
+
+            <div>
+                <p class="editor-muted" style="margin-top:22px">
+                    Currently uploaded images
+                </p>
+
+<div class="existing-images" id="existingImages">
+
+    {% for image in product.images %}
+
+    <div class="existing-image" id="existing-image-{{ image.id }}">
+
+        <img
+            src="{{ url_for('static', filename=image.image_path) }}"
+            alt="{{ image.alt_text or product.name }}"
+        >
+
+        <button
+            type="button"
+            class="delete-existing-image"
+            data-image-id="{{ image.id }}"
+            title="Delete this uploaded image"
+            aria-label="Delete uploaded image"
+            onclick="deleteExistingImage(this)"
+        >×</button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+            </div>
+
+            {% endif %}
+
+            <p class="editor-muted" style="margin-top:12px">
+                Click × on any selected image to remove it before saving.
+                Existing images are preserved.
+            </p>
+
+        </section>
+
+
+        <!-- PRODUCT STATUS -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 class="editor-section-title">
+                        Product status
+                    </h2>
+
+                    <p class="editor-section-description">
+                        Control product visibility in the storefront.
+                    </p>
+                </div>
+            </div>
+
+            <div class="editor-options">
+
+                <label class="editor-checkbox">
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        {% if not product or product.is_active %}
+                        checked
+                        {% endif %}
+                    >
+                    Active product
+                </label>
+
+                <label class="editor-checkbox">
+                    <input
+                        type="checkbox"
+                        name="is_featured"
+                        {% if product and product.is_featured %}
+                        checked
+                        {% endif %}
+                    >
+                    Featured product
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- VARIANTS -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 class="editor-section-title">
+                        Color and size variants
+                    </h2>
+
+                    <p class="editor-section-description">
+                        Manage individual sizes, colors, SKUs and stock.
+                    </p>
+                </div>
+            </div>
+
+            <div class="variant-table-wrapper">
+
+                <table class="variant-table">
+
+                    <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Size</th>
+                            <th>SKU</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="variantRows">
+
+                        {% if product and product.variants %}
+
+                            {% for variant in product.variants %}
+
+                            <tr>
+                                <td>
+                                    <input
+                                        type="hidden"
+                                        name="variant_id[]"
+                                        value="{{ variant.id }}"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        name="variant_color[]"
+                                        placeholder="Black"
+                                        value="{{ variant.color or '' }}"
+                                    >
+                                </td>
+
+                                <td>
+                                    <input
+                                        type="text"
+                                        name="variant_size[]"
+                                        placeholder="M"
+                                        value="{{ variant.size }}"
+                                    >
+                                </td>
+
+                                <td>
+                                    <input
+                                        type="text"
+                                        name="variant_sku[]"
+                                        placeholder="ROXX-BLK-M"
+                                        value="{{ variant.sku or '' }}"
+                                    >
+                                </td>
+
+                                <td>
+                                    <input
+                                        type="number"
+                                        name="variant_stock[]"
+                                        min="0"
+                                        value="{{ variant.stock_quantity }}"
+                                    >
+                                </td>
+
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="variant-delete"
+                                        onclick="removeVariant(this)"
+                                    >×</button>
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+                                <td>
+                                    <input type="hidden" name="variant_id[]" value="">
+                                    <input type="text" name="variant_color[]" placeholder="Black">
+                                </td>
+
+                                <td>
+                                    <input type="text" name="variant_size[]" placeholder="M">
+                                </td>
+
+                                <td>
+                                    <input type="text" name="variant_sku[]" placeholder="ROXX-BLK-M">
+                                </td>
+
+                                <td>
+                                    <input type="number" name="variant_stock[]" min="0" value="0">
+                                </td>
+
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="variant-delete"
+                                        onclick="removeVariant(this)"
+                                    >×</button>
+                                </td>
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button
+                type="button"
+                class="add-variant-btn"
+                onclick="addVariant()"
+            >
+                + Add variant
+            </button>
+
+            <p class="editor-muted" style="margin-top:13px">
+                Each variant has its own color, size, SKU and stock quantity.
+                Existing order history must be preserved when variants are updated.
+            </p>
+
+        </section>
+
+
+        <!-- SAVE -->
+
+        <div class="editor-actions">
+
+            <a
+                href="{{ url_for('admin_products') }}"
+                class="editor-back"
+            >
+                Cancel and go back
+            </a>
+
+            <div class="editor-actions-right">
+
+                <button
+                    type="submit"
+                    class="admin-btn"
+                >
+                    Save product
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+/* IMAGE SELECTION AND PREVIEW */
+
+const imageInput = document.getElementById("productImages");
+const previewContainer = document.getElementById("imagePreview");
+const imageCount = document.getElementById("imageCount");
+
+let selectedImages = [];
+
+
+function updateImageInput() {
+
+    const dataTransfer = new DataTransfer();
+
+    selectedImages.forEach(file => {
+        dataTransfer.items.add(file);
+    });
+
+    imageInput.files = dataTransfer.files;
+
+}
+
+
+function updateImageCount() {
+
+    const count = selectedImages.length;
+
+    imageCount.textContent =
+        count + (count === 1 ? " image" : " images");
+
+}
+
+
+function renderImagePreview() {
+
+    previewContainer.innerHTML = "";
+
+    selectedImages.forEach((file, index) => {
+
+        const card = document.createElement("div");
+        card.className = "image-preview-card";
+
+        const img = document.createElement("img");
+
+        const number = document.createElement("div");
+        number.className = "image-number";
+        number.textContent = "New image " + (index + 1);
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-image-btn";
+        removeButton.textContent = "×";
+        removeButton.title = "Remove this image";
+
+        removeButton.addEventListener("click", function () {
+
+            selectedImages.splice(index, 1);
+
+            updateImageInput();
+            renderImagePreview();
+            updateImageCount();
+
+        });
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            img.src = event.target.result;
+        };
+
+        reader.readAsDataURL(file);
+
+        card.appendChild(img);
+        card.appendChild(number);
+        card.appendChild(removeButton);
+
+        previewContainer.appendChild(card);
+
+    });
+
+}
+
+
+imageInput.addEventListener("change", function () {
+
+    const newFiles = Array.from(this.files);
+
+    newFiles.forEach(file => {
+
+        if (!file.type.startsWith("image/")) {
+            return;
+        }
+
+        selectedImages.push(file);
+
+    });
+
+    updateImageInput();
+    renderImagePreview();
+    updateImageCount();
+
+});
+
+/* DELETE EXISTING UPLOADED IMAGES */
+
+async function deleteExistingImage(button) {
+
+    const imageId = button.dataset.imageId;
+
+    const confirmed = confirm(
+        "Are you sure you want to permanently delete this uploaded image?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "...";
+
+    try {
+
+        const response = await fetch(
+            "{{ url_for('admin_product_image_delete', product_id=product.id if product else 0, image_id=0) }}".replace(
+                "/0/delete",
+                "/" + imageId + "/delete"
+            ),
+            {
+                method: "POST",
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not delete image.");
+        }
+
+        const imageCard = document.getElementById(
+            "existing-image-" + imageId
+        );
+
+        if (imageCard) {
+            imageCard.remove();
+        }
+
+        const remainingImages = document.querySelectorAll(
+            "#existingImages .existing-image"
+        );
+
+        if (remainingImages.length === 0) {
+
+            const existingContainer = document.getElementById("existingImages");
+
+            if (existingContainer) {
+                existingContainer.parentElement.remove();
+            }
+
+        }
+
+    } catch (error) {
+
+        alert(error.message || "Something went wrong while deleting the image.");
+
+        button.disabled = false;
+        button.textContent = "×";
+
+    }
+
+}
+
+/* VARIANTS */
+
+function addVariant() {
+
+    const tbody = document.getElementById("variantRows");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>
+            <input type="hidden" name="variant_id[]" value="">
+            <input type="text" name="variant_color[]" placeholder="Black">
+        </td>
+
+        <td>
+            <input type="text" name="variant_size[]" placeholder="M">
+        </td>
+
+        <td>
+            <input type="text" name="variant_sku[]" placeholder="ROXX-BLK-M">
+        </td>
+
+        <td>
+            <input type="number" name="variant_stock[]" min="0" value="0">
+        </td>
+
+        <td>
+            <button
+                type="button"
+                class="variant-delete"
+                onclick="removeVariant(this)"
+            >×</button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+}
+
+
+function removeVariant(button) {
+
+    const row = button.closest("tr");
+
+    if (row) {
+        row.remove();
+    }
+
+}
+
+
+/* EMPTY VARIANT ROWS */
+
+document.getElementById("productForm").addEventListener("submit", function () {
+
+    updateImageInput();
+
+    const rows = document.querySelectorAll("#variantRows tr");
+
+    rows.forEach(row => {
+
+        const inputs = row.querySelectorAll(
+            'input:not([type="hidden"])'
+        );
+
+        const isEmpty = Array.from(inputs).every(
+            input => !input.value.trim()
+        );
+
+        if (isEmpty) {
+            row.remove();
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

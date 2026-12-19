@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROXX — Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 45px 35px;
+            border: 1px solid #292929;
+            background: #0c0c0c;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 7px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            background: #151515;
+            border: 1px solid #333;
+            color: white;
+            padding: 0 14px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: white;
+        }
+
+        button {
+            width: 100%;
+            height: 48px;
+            background: white;
+            color: black;
+            border: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #ccc;
+        }
+
+        .error {
+            color: #ff5555;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #555;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">ROXX</div>
+
+        <div class="subtitle">ADMINISTRATION</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <label>USERNAME</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+            <label>PASSWORD</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                SIGN IN
+            </button>
+
+        </form>
+
+        <div class="footer">
+            ROXX® — AUTHORIZED ACCESS ONLY
+        </div>
+
+    </div>
+
+</body>
+</html>

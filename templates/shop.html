@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROXX — Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shop.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ROXX STARFIELD -->
+    <div id="roxx-starfield" aria-hidden="true"></div>
+
+
+    <!-- ANNOUNCEMENT BARS -->
+    <div class="announcement-bar announcement-bar-one">
+        <div class="announcement-track">
+            <span>NEW COLLECTION AVAILABLE</span>
+            <span>ROXX — BUILT DIFFERENT</span>
+            <span>FREE SHIPPING ON YOUR FIRST ORDER</span>
+            <span>NEW COLLECTION AVAILABLE</span>
+            <span>ROXX — BUILT DIFFERENT</span>
+            <span>FREE SHIPPING ON YOUR FIRST ORDER</span>
+        </div>
+    </div>
+
+    <div class="announcement-bar announcement-bar-two">
+        <div class="announcement-track">
+            <span>DISCOVER THE NEW DROP</span>
+            <span>INDEPENDENT STREETWEAR</span>
+            <span>WELCOME TO ROXXWORLD</span>
+            <span>DISCOVER THE NEW DROP</span>
+            <span>INDEPENDENT STREETWEAR</span>
+            <span>WELCOME TO ROXXWORLD</span>
+        </div>
+    </div>
+
+
+    <!-- MAIN HEADER -->
+    <header class="site-header">
+
+        <div class="header-left">
+
+            <button class="icon-button menu-button"
+                    id="menuButton"
+                    aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- SEARCH -->
+            <button class="icon-button"
+                    id="searchButton"
+                    aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="M16 16L21 21"></path>
+                </svg>
+            </button>
+
+            <!-- DESKTOP POLICIES -->
+            <div class="header-policies">
+
+                <a href="#" data-policy="refund">
+                    REFUND & EXCHANGE POLICY
+                </a>
+
+                <a href="#" data-policy="shopping">
+                    SHOPPING POLICY
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- CENTER LOGO -->
+        <a href="/shop" class="header-logo">
+            <iframe
+                src="{{ url_for('static', filename='roxx-3d-logo.html') }}"
+                title="ROXX 3D Logo"
+                loading="eager">
+            </iframe>
+        </a>
+
+
+        <!-- HEADER ACTIONS -->
+        <div class="header-actions">
+
+            <button class="icon-button"
+                    id="bagButton"
+                    aria-label="Open bag">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 8H19L20 21H4L5 8Z"></path>
+                    <path d="M9 8V6A3 3 0 0 1 15 6V8"></path>
+                </svg>
+            </button>
+
+            <!-- ACCOUNT ICON -->
+            <button class="icon-button account-icon"
+                    type="button"
+                    aria-label="Account">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"></path>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MOBILE MENU DRAWER -->
+    <aside class="side-drawer menu-drawer" id="menuDrawer">
+
+        <div class="drawer-header">
+            <span>ROXX MENU</span>
+            <button class="close-button" id="closeMenu">×</button>
+        </div>
+
+        <div class="drawer-content">
+
+            <div class="mobile-menu-links">
+                <a href="/shop">SHOP</a>
+                <a href="/products">NEW COLLECTION</a>
+                <a href="/contact">CONNECT</a>
+            </div>
+
+            <div class="mobile-menu-divider"></div>
+
+            <span class="drawer-heading">CUSTOMER INFORMATION</span>
+
+            <div class="mobile-menu-links policy-menu-links">
+
+                <a href="#" data-policy="refund">
+                    REFUND AND EXCHANGE POLICY
+                </a>
+
+                <a href="#" data-policy="shopping">
+                    SHOPPING POLICY
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="drawer-footer">
+            ROXX® — BUILT DIFFERENT.
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="roxx-navigation">
+
+        <a href="/shop" class="nav-link active">SHOP</a>
+        <a href="/products" class="nav-link">NEW COLLECTION</a>
+        <a href="/contact" class="nav-link">CONNECT</a>
+
+    </nav>
+
+
+    <!-- SEARCH PANEL -->
+    <div class="search-overlay" id="searchOverlay">
+
+        <div class="search-box">
+
+            <button class="close-button" id="closeSearch">
+                ×
+            </button>
+
+            <span>SEARCH ROXX</span>
+
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products..."
+                autocomplete="off">
+
+        </div>
+
+    </div>
+
+
+    <!-- DRAWER BACKDROP -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+
+    <!-- BAG DRAWER -->
+    <aside class="side-drawer bag-drawer" id="bagDrawer">
+
+        <div class="drawer-header">
+
+            <span>YOUR ROXX</span>
+
+            <button class="close-button" id="closeBag">
+                ×
+            </button>
+
+        </div>
+
+        <div class="drawer-content bag-content">
+
+            <div class="drawer-group">
+
+                <span class="drawer-heading">YOUR ACCOUNT</span>
+
+                <p>
+                    YOUR ORDERS AND ORDER DETAILS.
+                </p>
+
+            </div>
+
+            <div class="drawer-group">
+
+                <span class="drawer-heading">YOUR BAG</span>
+
+                <p>
+                    READY FOR YOUR NEXT DROP?
+                </p>
+
+                <a href="/cart" class="drawer-action">
+                    VIEW YOUR BAG →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="drawer-footer">
+            ROXX® — BUILT DIFFERENT.
+        </div>
+
+    </aside>
+
+
+    <!-- POLICY MODAL -->
+    <div class="policy-overlay" id="policyOverlay">
+
+        <div class="policy-modal">
+
+            <button class="close-button"
+                    id="closePolicy"
+                    aria-label="Close policy">
+                ×
+            </button>
+
+
+            <!-- REFUND & EXCHANGE POLICY -->
+            <div class="policy-content" id="refundPolicy">
+
+                <span class="policy-label">
+                    ROXX / CUSTOMER INFORMATION
+                </span>
+
+                <h2>
+                    RETURN &<br>
+                    EXCHANGE
+                </h2>
+
+                <p class="policy-intro">
+                    We want you to be happy with your ROXX purchase.
+                    Please review our return and exchange conditions
+                    before submitting a request.
+                </p>
+
+                <div class="policy-item">
+                    <h3>01. RETURN & EXCHANGE PERIOD</h3>
+                    <p>
+                        Return or exchange requests must be submitted
+                        within 3 days of receiving your order.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>02. PRODUCT CONDITION</h3>
+                    <p>
+                        Items must be unused, unwashed, undamaged,
+                        and returned in their original condition
+                        with all original tags attached.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>03. SIZE EXCHANGES</h3>
+                    <p>
+                        Size exchanges are subject to stock availability.
+                        Please check our size guide carefully before
+                        placing your order.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>04. DEFECTIVE OR INCORRECT ITEMS</h3>
+                    <p>
+                        If you receive a defective or incorrect item,
+                        contact us with your order number and clear
+                        photos of the issue.
+                    </p>
+                    <p>
+                        If the issue is due to an error on our part,
+                        ROXX will cover the related shipping costs
+                        required to resolve it.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>05. SHIPPING COSTS</h3>
+                    <p>
+                        For returns or exchanges due to a change of mind
+                        or an incorrect size selection, shipping costs
+                        are the customer's responsibility, where permitted
+                        by applicable law.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>06. DISCOUNTED PRODUCTS</h3>
+                    <p>
+                        Discounted products are subject to the same
+                        return and exchange policy.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>07. REFUNDS</h3>
+                    <p>
+                        Approved refunds will be processed through
+                        an appropriate payment method. Our team will
+                        communicate the refund details with you.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>08. HOW TO REQUEST</h3>
+                    <p>
+                        Contact ROXX customer support with your order
+                        number and the reason for your return or
+                        exchange request.
+                    </p>
+                </div>
+
+                <a href="/contact" class="policy-contact">
+                    CONTACT CUSTOMER SUPPORT →
+                </a>
+
+            </div>
+
+
+            <!-- SHOPPING POLICY -->
+            <div class="policy-content" id="shoppingPolicy">
+
+                <span class="policy-label">
+                    ROXX / CUSTOMER INFORMATION
+                </span>
+
+                <h2>
+                    SHOPPING<br>
+                    POLICY
+                </h2>
+
+                <p class="policy-intro">
+                    Everything you need to know about placing
+                    and receiving your ROXX order.
+                </p>
+
+                <div class="policy-item">
+                    <h3>01. FREE SHIPPING</h3>
+                    <p>
+                        Enjoy FREE SHIPPING on your first order
+                        with ROXX.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>02. DELIVERY TIME</h3>
+                    <p>
+                        Estimated delivery time is 3–5 business days.
+                        Delivery times may vary depending on your
+                        location and circumstances beyond our control.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>03. ORDER PROCESSING</h3>
+                    <p>
+                        Orders are prepared and processed before
+                        being handed over for delivery. Processing
+                        and delivery times may vary during busy periods.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>04. DELIVERY INFORMATION</h3>
+                    <p>
+                        Please make sure your delivery address
+                        and phone number are correct when placing
+                        your order.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>05. DELIVERY UPDATES</h3>
+                    <p>
+                        If you experience a delivery delay or need
+                        assistance with your shipment, contact our
+                        customer support team with your order details.
+                    </p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>06. ORDER SUPPORT</h3>
+                    <p>
+                        For questions about your order, shipping,
+                        or delivery, our team is available through
+                        the contact page.
+                    </p>
+                </div>
+
+                <a href="/contact" class="policy-contact">
+                    CONTACT CUSTOMER SUPPORT →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="shop-main">
+
+
+        <!-- ROXX MEDIA PLAYER HERO -->
+        <section class="roxx-hero">
+
+            <div class="roxx-player">
+
+                <div class="roxx-player-titlebar">
+
+                    <div class="roxx-player-title">
+                        <span class="player-icon">▶</span>
+                        <span>ROXX MEDIA PLAYER</span>
+                    </div>
+
+                    <div class="roxx-player-window-buttons">
+                        <span>−</span>
+                        <span>□</span>
+                        <span>×</span>
+                    </div>
+
+                </div>
+
+                <div class="roxx-player-menu">
+                    <span>File</span>
+                    <span>View</span>
+                    <span>Play</span>
+                    <span>Tools</span>
+                    <span>Help</span>
+                </div>
+
+                <div class="roxx-player-screen">
+
+    {% if shop_media_path %}
+
+        {% if shop_media_type == 'video' %}
+
+            <video
+                class="roxx-media-content"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata">
+
+                <source
+                    src="{{ url_for('static', filename=shop_media_path) }}">
+
+            </video>
+
+        {% else %}
+
+            <img
+                class="roxx-media-content"
+                src="{{ url_for('static', filename=shop_media_path) }}"
+                alt="ROXX Media">
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="player-placeholder">
+            <span>ROXX®</span>
+        </div>
+
+    {% endif %}
+
+</div>
+
+                <div class="roxx-player-status">
+                    READY
+                </div>
+
+                <div class="roxx-player-controls">
+
+                    <div class="player-control-main">
+                        <span class="player-play">▶</span>
+                    </div>
+
+                    <div class="player-control-small">◀</div>
+                    <div class="player-control-small">▶</div>
+                    <div class="player-control-small">■</div>
+
+                    <div class="player-progress">
+                        <div class="player-progress-fill"></div>
+                    </div>
+
+                    <div class="player-volume">◖</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+        <section class="products-section">
+
+            <div class="products-heading">
+
+                <h2>NEW COLLECTION</h2>
+
+                <span>{{ products|length }} PRODUCTS</span>
+
+            </div>
+
+
+            {% if products %}
+
+            <div class="products-grid" id="productsGrid">
+
+                {% for product in products %}
+
+                <article class="product-card"
+                         data-product-name="{{ product.name|lower }}">
+
+                    <a href="{{ url_for('product_page', product_id=product.id) }}"
+                       class="product-image-link">
+
+                        <div class="product-image">
+
+                            {% if product.image %}
+
+                                <img
+                                    class="product-image-primary"
+                                    src="{{ product.image }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                                {% if product.back_image %}
+
+                                    <img
+                                        class="product-image-secondary"
+                                        src="{{ product.back_image }}"
+                                        alt="{{ product.name }} alternate view"
+                                        loading="lazy"
+                                    >
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <div class="image-placeholder">
+                                    ROXX®
+                                </div>
+
+                            {% endif %}
+
+                            <span class="product-label">
+                                ROXX®
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <div class="product-information">
+
+                        <div class="product-name">
+
+                            <a href="{{ url_for('product_page', product_id=product.id) }}">
+                                {{ product.name }}
+                            </a>
+
+                        </div>
+
+
+                        <div class="product-price">
+
+                            <span class="current-price">
+                                {{ "{:,.2f}".format(product.price|float) }} EGP
+                            </span>
+
+                            {% if product.compare_at_price and product.compare_at_price|float > product.price|float %}
+
+                                <span class="old-price">
+                                    {{ "{:,.2f}".format(product.compare_at_price|float) }} EGP
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+                <div class="no-search-results" id="noSearchResults">
+                    NO MATCHING PRODUCTS.
+                </div>
+
+            </div>
+
+            {% else %}
+
+                <div class="empty-products">
+                    <h2>NO PRODUCTS AVAILABLE</h2>
+                    <p>NEW DROPS COMING SOON.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-subscribe">
+
+            <h2>SUBSCRIBE TO OUR EMAILS</h2>
+
+            <p>
+                BE THE FIRST TO KNOW ABOUT NEW COLLECTIONS AND EXCLUSIVE DROPS.
+            </p>
+
+            <form class="subscribe-form" onsubmit="return false;">
+
+                <input
+                    type="email"
+                    placeholder="ENTER YOUR EMAIL ADDRESS"
+                    aria-label="Email address"
+                    required>
+
+                <button type="submit">
+                    SUBSCRIBE →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="footer-top">
+
+            <a href="/shop" class="footer-logo">ROXX®</a>
+
+            <span>INDEPENDENT STREETWEAR</span>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 ROXX. ALL RIGHTS RESERVED.</span>
+
+            <div class="footer-socials">
+
+                <a href="https://www.instagram.com/roxx.eg/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="18" cy="6" r="1"></circle>
+                    </svg>
+
+                </a>
+
+                <a href="https://www.tiktok.com/@roxx.eg"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="TikTok">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 3V15.5A4.5 4.5 0 1 1 10 11"></path>
+                        <path d="M14 3C14.5 6 16.5 8 20 8"></path>
+                    </svg>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- INTERACTIONS -->
+    <script>
+
+        // =========================================
+        // ROXX STARFIELD
+        // =========================================
+
+        const starfield = document.getElementById("roxx-starfield");
+
+        if (
+            starfield &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+
+            const starCount = 160;
+
+            for (let i = 0; i < starCount; i++) {
+
+                const star = document.createElement("div");
+                star.className = "roxx-star";
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 400 + Math.random() * 900;
+
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+
+                const duration = 1.5 + Math.random() * 3;
+
+                star.style.setProperty("--star-x", `${x}px`);
+                star.style.setProperty("--star-y", `${y}px`);
+
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${Math.random() * duration}s`;
+
+                const size = 1 + Math.random() * 1.5;
+
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                starfield.appendChild(star);
+
+            }
+
+        }
+
+
+        // =========================================
+        // DRAWERS
+        // =========================================
+
+        const bagButton = document.getElementById("bagButton");
+        const bagDrawer = document.getElementById("bagDrawer");
+
+        const menuButton = document.getElementById("menuButton");
+        const menuDrawer = document.getElementById("menuDrawer");
+
+        const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+        const closeBag = document.getElementById("closeBag");
+        const closeMenu = document.getElementById("closeMenu");
+
+
+        function closeDrawers() {
+
+            bagDrawer.classList.remove("active");
+            menuDrawer.classList.remove("active");
+
+            drawerBackdrop.classList.remove("active");
+
+            document.body.classList.remove("drawer-open");
+
+        }
+
+
+        function openDrawer(drawer) {
+
+            closeDrawers();
+
+            drawer.classList.add("active");
+            drawerBackdrop.classList.add("active");
+
+            document.body.classList.add("drawer-open");
+
+        }
+
+
+        bagButton.addEventListener("click", function () {
+            openDrawer(bagDrawer);
+        });
+
+
+        menuButton.addEventListener("click", function () {
+            openDrawer(menuDrawer);
+        });
+
+
+        closeBag.addEventListener("click", closeDrawers);
+        closeMenu.addEventListener("click", closeDrawers);
+
+        drawerBackdrop.addEventListener("click", closeDrawers);
+
+
+        // =========================================
+        // SEARCH
+        // =========================================
+
+        const searchButton = document.getElementById("searchButton");
+        const searchOverlay = document.getElementById("searchOverlay");
+        const closeSearch = document.getElementById("closeSearch");
+        const productSearch = document.getElementById("productSearch");
+
+
+        function openSearch() {
+
+            closeDrawers();
+
+            searchOverlay.classList.add("active");
+
+            setTimeout(function () {
+                productSearch.focus();
+            }, 150);
+
+        }
+
+
+        function closeSearchPanel() {
+
+            searchOverlay.classList.remove("active");
+
+            productSearch.value = "";
+
+            filterProducts("");
+
+        }
+
+
+        searchButton.addEventListener("click", openSearch);
+
+        closeSearch.addEventListener("click", closeSearchPanel);
+
+
+        // =========================================
+        // LIVE PRODUCT SEARCH
+        // =========================================
+
+        const productCards = document.querySelectorAll(".product-card");
+        const noSearchResults = document.getElementById("noSearchResults");
+
+
+        function filterProducts(value) {
+
+            const searchValue = value.toLowerCase().trim();
+
+            let visibleProducts = 0;
+
+            productCards.forEach(function (card) {
+
+                const productName =
+                    card.dataset.productName || "";
+
+                const matches =
+                    productName.includes(searchValue);
+
+                card.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleProducts++;
+                }
+
+            });
+
+
+            if (noSearchResults) {
+
+                noSearchResults.style.display =
+                    searchValue.length > 0 && visibleProducts === 0
+                        ? "block"
+                        : "none";
+
+            }
+
+        }
+
+
+        productSearch.addEventListener("input", function () {
+            filterProducts(this.value);
+        });
+
+
+        // =========================================
+        // POLICY MODALS
+        // =========================================
+
+        const policyOverlay = document.getElementById("policyOverlay");
+        const closePolicy = document.getElementById("closePolicy");
+
+        const refundPolicy = document.getElementById("refundPolicy");
+        const shoppingPolicy = document.getElementById("shoppingPolicy");
+
+
+        function openPolicy(policyName) {
+
+            closeDrawers();
+
+            refundPolicy.style.display = "none";
+            shoppingPolicy.style.display = "none";
+
+            if (policyName === "refund") {
+                refundPolicy.style.display = "block";
+            }
+
+            if (policyName === "shopping") {
+                shoppingPolicy.style.display = "block";
+            }
+
+            policyOverlay.classList.add("active");
+
+            document.body.classList.add("policy-open");
+
+        }
+
+
+        function closePolicyModal() {
+
+            policyOverlay.classList.remove("active");
+
+            document.body.classList.remove("policy-open");
+
+        }
+
+
+        document.querySelectorAll("[data-policy]").forEach(function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                const policyName = this.dataset.policy;
+
+                openPolicy(policyName);
+
+            });
+
+        });
+
+
+        closePolicy.addEventListener("click", closePolicyModal);
+
+
+        policyOverlay.addEventListener("click", function (event) {
+
+            if (event.target === policyOverlay) {
+                closePolicyModal();
+            }
+
+        });
+
+
+        // =========================================
+        // ESCAPE KEY
+        // =========================================
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeDrawers();
+                closeSearchPanel();
+                closePolicyModal();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

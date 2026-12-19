@@ -1,209 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ROXX</title>
 
-    <title>ROXX | Checkout</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<header class="checkout-header">
+    <a href="{{ url_for('home') }}" class="brand">ROXX</a>
 
-<header class="navbar">
-
-    <a href="/" class="logo">
-        ROXX
+    <a href="{{ url_for('cart') }}" class="bag-icon" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 8h12l1 13H5L6 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+        </svg>
     </a>
-
-    <nav>
-
-        <a href="/">HOME</a>
-
-        <a href="/products">SHOP</a>
-
-        <a href="/about">ABOUT</a>
-
-        <a href="/contact">CONTACT</a>
-
-    </nav>
-
-    <a href="/cart" class="cart">
-
-        🛒 CART
-
-        {% if cart_count > 0 %}
-            ({{ cart_count }})
-        {% endif %}
-
-    </a>
-
 </header>
 
 
-<!-- CHECKOUT -->
+<main class="checkout-layout">
 
-<main class="checkout-page">
+    <!-- =================================
+         LEFT SIDE - CHECKOUT FORM
+    ================================== -->
 
-    <section class="checkout-header">
+    <section class="checkout-main">
 
-        <p>ROXX / ORDER</p>
+        <form
+            id="checkout-form"
+            action="{{ url_for('checkout') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
 
-        <h1>CHECKOUT.</h1>
+            <!-- FLASH MESSAGES -->
 
-        <span>REVIEW YOUR ORDER</span>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+
+            <!-- CONTACT -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <h2>Contact</h2>
+                    <a href="{{ url_for('admin_login') }}" class="sign-in-link" style="display:none;">Sign in</a>
+                </div>
+
+                <div class="field">
+                    <input
+                        type="email"
+                        name="customer_email"
+                        placeholder="Email address"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" name="newsletter">
+                    <span>Email me with news and offers</span>
+                </label>
+
+            </section>
+
+
+            <!-- DELIVERY -->
+
+            <section class="form-section">
+
+                <h2>Delivery</h2>
+
+                <div class="field country-field">
+                    <label>Country/Region</label>
+                    <select name="country" disabled>
+                        <option selected>Egypt</option>
+                    </select>
+                </div>
+
+                <div class="field-grid two-columns">
+
+                    <div class="field">
+                        <input
+                            type="text"
+                            id="first-name"
+                            placeholder="First name"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <input
+                            type="text"
+                            id="last-name"
+                            placeholder="Last name"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    name="customer_name"
+                    id="customer-name"
+                >
+
+                <div class="field">
+                    <input
+                        type="text"
+                        name="address"
+                        placeholder="Address"
+                        autocomplete="street-address"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <input
+                        type="text"
+                        name="apartment"
+                        placeholder="Apartment, suite, etc. (optional)"
+                    >
+                </div>
+
+                <div class="field-grid three-columns">
+
+                    <div class="field">
+                        <input
+                            type="text"
+                            name="city"
+                            placeholder="City"
+                            autocomplete="address-level2"
+                            required
+                        >
+                    </div>
+
+                    <div class="field country-field">
+                        <label>Governorate</label>
+                        <select name="governorate" required>
+                            <option value="">Select</option>
+                            <option value="Cairo">Cairo</option>
+                            <option value="Giza">Giza</option>
+                            <option value="Alexandria">Alexandria</option>
+                            <option value="Dakahlia">Dakahlia</option>
+                            <option value="Gharbia">Gharbia</option>
+                            <option value="Sharqia">Sharqia</option>
+                            <option value="Qalyubia">Qalyubia</option>
+                            <option value="Monufia">Monufia</option>
+                            <option value="Beheira">Beheira</option>
+                            <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                            <option value="Damietta">Damietta</option>
+                            <option value="Port Said">Port Said</option>
+                            <option value="Ismailia">Ismailia</option>
+                            <option value="Suez">Suez</option>
+                            <option value="Fayoum">Fayoum</option>
+                            <option value="Beni Suef">Beni Suef</option>
+                            <option value="Minya">Minya</option>
+                            <option value="Assiut">Assiut</option>
+                            <option value="Sohag">Sohag</option>
+                            <option value="Qena">Qena</option>
+                            <option value="Luxor">Luxor</option>
+                            <option value="Aswan">Aswan</option>
+                            <option value="Red Sea">Red Sea</option>
+                            <option value="New Valley">New Valley</option>
+                            <option value="Matrouh">Matrouh</option>
+                            <option value="North Sinai">North Sinai</option>
+                            <option value="South Sinai">South Sinai</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <input
+                            type="text"
+                            name="postal_code"
+                            placeholder="Postal code (optional)"
+                            autocomplete="postal-code"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <input
+                        type="tel"
+                        name="customer_phone"
+                        placeholder="Phone"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" name="save_information">
+                    <span>Save this information for next time</span>
+                </label>
+
+            </section>
+
+
+            <!-- SHIPPING METHOD -->
+
+            <section class="form-section">
+
+                <h3 class="small-heading">Shipping method</h3>
+
+                <div class="shipping-card">
+
+                    <div>
+                        <strong>Standard</strong>
+                        <span>3 to 5 business days</span>
+                    </div>
+
+                    <strong id="shipping-fee">
+                        EGP 0.00
+                    </strong>
+
+                </div>
+
+                <p class="shipping-note" id="shipping-note"></p>
+
+            </section>
+
+
+            <!-- PAYMENT -->
+
+            <section class="form-section payment-section">
+
+                <h2>Payment</h2>
+
+                <p class="section-description">
+                    All transactions are secure and encrypted.
+                </p>
+
+
+                <div class="payment-box">
+
+                    {% if instapay_enabled %}
+
+                    <label class="payment-option selected" id="instapay-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="instapay"
+                            {% if instapay_enabled %}checked{% endif %}
+                        >
+
+                        <span class="radio-custom"></span>
+
+                        <span class="payment-title">
+                            Pay via InstaPay
+                        </span>
+
+                        <span class="payment-badge">INSTAPAY</span>
+
+                    </label>
+
+                    <div class="payment-details" id="instapay-details">
+
+                        <p class="payment-instruction">
+                            Transfer the order amount using the details below.
+                        </p>
+
+                        {% if instapay_qr %}
+
+                            {% set qr_path = instapay_qr.replace('static/', '') %}
+
+                            <div class="qr-container">
+                                <img
+                                    src="{{ url_for('static', filename=qr_path) }}"
+                                    alt="InstaPay QR Code"
+                                >
+                            </div>
+
+                        {% endif %}
+
+                        {% if instapay_name %}
+                            <div class="instapay-detail">
+                                <span>Account name</span>
+                                <strong>{{ instapay_name }}</strong>
+                            </div>
+                        {% endif %}
+
+                        {% if instapay_address %}
+                            <div class="instapay-detail">
+                                <span>InstaPay address</span>
+                                <strong>{{ instapay_address }}</strong>
+                            </div>
+                        {% endif %}
+
+                        {% if instapay_instructions %}
+                            <div class="instapay-instructions">
+                                {{ instapay_instructions }}
+                            </div>
+                        {% endif %}
+
+                        <div class="field upload-field">
+
+                            <label for="proof-image">
+                                Upload payment screenshot
+                            </label>
+
+                            <input
+                                type="file"
+                                name="proof_image"
+                                id="proof-image"
+                                accept=".jpg,.jpeg,.png,.webp"
+                                required
+                            >
+
+                            <small>
+                                JPG, PNG or WEBP. Maximum size 5MB.
+                            </small>
+
+                        </div>
+
+                        <div class="field">
+                            <input
+                                type="text"
+                                name="transfer_reference"
+                                placeholder="Transfer reference (optional)"
+                            >
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if cod_enabled %}
+
+                    <label
+                        class="payment-option"
+                        id="cod-option"
+                    >
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="cod"
+                            {% if not instapay_enabled %}checked{% endif %}
+                        >
+
+                        <span class="radio-custom"></span>
+
+                        <span class="payment-title">
+                            Cash on Delivery (COD)
+                        </span>
+
+                    </label>
+
+                    <div class="cod-description" id="cod-description">
+                        Pay when your order arrives.
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- BILLING ADDRESS -->
+
+            <section class="form-section billing-section">
+
+                <h3 class="small-heading">Billing address</h3>
+
+                <div class="billing-card">
+                    <div class="billing-option active">
+                        <span class="radio-dot"></span>
+                        <strong>Same as shipping address</strong>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ORDER NOTES -->
+
+            <section class="form-section notes-section">
+
+                <h3 class="small-heading">Order notes</h3>
+
+                <div class="field">
+                    <textarea
+                        name="notes"
+                        rows="3"
+                        placeholder="Special instructions (optional)"
+                    ></textarea>
+                </div>
+
+            </section>
+
+        </form>
 
     </section>
 
 
-    <div class="checkout-layout">
 
-        <section class="order-summary">
+    <!-- =================================
+         RIGHT SIDE - ORDER SUMMARY
+    ================================== -->
 
-            <div class="checkout-section-title">
+    <aside class="checkout-sidebar">
 
-                <p>01 / YOUR ORDER</p>
+        <div class="summary-content">
 
-                <h2>ORDER SUMMARY</h2>
+            <h2 class="mobile-summary-title">Order summary</h2>
 
-            </div>
+            <!-- PRODUCTS -->
 
-
-            <div class="order-items">
+            <div class="summary-products">
 
                 {% for item in cart_products %}
 
-                <article class="order-item">
+                <div class="summary-product">
 
-                    <div class="order-item-image">
+                    <div class="product-image">
 
                         <img
                             src="{{ item.image }}"
                             alt="{{ item.name }}"
                         >
 
-                    </div>
-
-
-                    <div class="order-item-info">
-
-                        <p>{{ item.category }}</p>
-
-                        <h3>{{ item.name }}</h3>
-
-                        <span>
-                            SIZE: {{ item.size }}
-                            &nbsp; / &nbsp;
-                            QTY: {{ item.quantity }}
+                        <span class="product-quantity">
+                            {{ item.quantity }}
                         </span>
 
                     </div>
 
+                    <div class="product-info">
+                        <strong>{{ item.name }}</strong>
 
-                    <strong>
-                        {{ item.subtotal }} {{ item.currencyCode }}
+                        <span>
+                            {{ item.color }} / {{ item.size }}
+                        </span>
+                    </div>
+
+                    <strong class="product-price">
+                        EGP {{ "%.2f"|format(item.subtotal|float) }}
                     </strong>
 
-                </article>
+                </div>
 
                 {% endfor %}
 
             </div>
 
 
-            <div class="checkout-total">
+            <!-- DISCOUNT -->
 
-                <span>TOTAL</span>
+            <div class="discount-box">
 
-                <strong>
-                    {{ total }} {{ currency_code }}
-                </strong>
-
-            </div>
-
-
-            <a href="{{ url_for('cart') }}" class="continue-shopping">
-                ← BACK TO BAG
-            </a>
-
-        </section>
-
-
-        <section class="checkout-form-section">
-
-            <div class="checkout-section-title">
-
-                <p>02 / SECURE CHECKOUT</p>
-
-                <h2>COMPLETE YOUR ORDER</h2>
-
-            </div>
-
-
-            <div class="checkout-information">
-
-                <p>
-                    YOUR ORDER IS READY.
-                </p>
-
-                <h3>
-                    COMPLETE YOUR PURCHASE
-                    THROUGH SHOPIFY.
-                </h3>
-
-                <span>
-                    Your delivery information and available
-                    payment methods will be handled securely
-                    through Shopify Checkout.
-                </span>
-
-                <a
-                    href="{{ url_for('checkout') }}"
-                    class="place-order-btn"
+                <input
+                    type="text"
+                    id="discount-code"
+                    placeholder="Discount code"
                 >
-                    PROCEED TO CHECKOUT →
-                </a>
 
-                <p class="checkout-note">
-                    SECURE CHECKOUT POWERED BY SHOPIFY.
-                </p>
+                <button type="button" id="apply-discount">
+                    Apply
+                </button>
 
             </div>
 
-        </section>
+            <p class="discount-message" id="discount-message"></p>
 
-    </div>
+
+            <!-- TOTALS -->
+
+            <div class="summary-totals">
+
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <strong>
+                        EGP {{ "%.2f"|format(subtotal|float) }}
+                    </strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Shipping</span>
+                    <strong id="summary-shipping">
+                        EGP 0.00
+                    </strong>
+                </div>
+
+                <div class="total-row grand-total">
+                    <strong>Total</strong>
+
+                    <strong id="summary-total">
+                        EGP {{ "%.2f"|format(subtotal|float) }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- BUY NOW -->
+
+            <button
+                type="submit"
+                form="checkout-form"
+                class="buy-now-button"
+            >
+                BUY NOW
+            </button>
+
+            <p class="secure-note">
+                Secure checkout · ROXX
+            </p>
+
+        </div>
+
+    </aside>
 
 </main>
 
 
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="footer-logo">
-        ROXX
-    </div>
-
-    <p>
-        MODERN CLOTHING FOR EVERYDAY LIFE.
-    </p>
-
-    <small>
-        © 2026 ROXX. ALL RIGHTS RESERVED.
-    </small>
-
+<footer class="checkout-footer">
+    <a href="{{ url_for('home') }}">ROXX</a>
+    <span>© ROXX. All rights reserved.</span>
 </footer>
 
-</body>
 
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("checkout-form");
+
+    const firstName = document.getElementById("first-name");
+    const lastName = document.getElementById("last-name");
+    const customerName = document.getElementById("customer-name");
+
+    const shippingFeeElement = document.getElementById("shipping-fee");
+    const summaryShipping = document.getElementById("summary-shipping");
+    const summaryTotal = document.getElementById("summary-total");
+
+    const instapayOption = document.querySelector('input[name="payment_method"][value="instapay"]');
+    const codOption = document.querySelector('input[name="payment_method"][value="cod"]');
+
+    const instapayDetails = document.getElementById("instapay-details");
+    const proofImage = document.getElementById("proof-image");
+
+    const instapayCard = document.getElementById("instapay-option");
+    const codCard = document.getElementById("cod-option");
+
+    const codDescription = document.getElementById("cod-description");
+
+    const subtotal = Number("{{ subtotal }}");
+
+    const instapayShipping = Number("{{ instapay_shipping_fee }}");
+    const codShipping = Number("{{ cod_shipping_fee }}");
+
+    function money(value) {
+        return "EGP " + value.toFixed(2);
+    }
+
+
+    function updatePayment() {
+
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        if (!selected) return;
+
+        const method = selected.value;
+
+        let shipping = 0;
+
+        if (method === "instapay") {
+            shipping = instapayShipping;
+        }
+
+        if (method === "cod") {
+            shipping = codShipping;
+        }
+
+        shippingFeeElement.textContent = money(shipping);
+        summaryShipping.textContent = money(shipping);
+        summaryTotal.textContent = money(subtotal + shipping);
+
+        if (instapayDetails) {
+            instapayDetails.style.display =
+                method === "instapay" ? "block" : "none";
+        }
+
+        if (proofImage) {
+            proofImage.required = method === "instapay";
+        }
+
+        if (instapayCard) {
+            instapayCard.classList.toggle(
+                "selected",
+                method === "instapay"
+            );
+        }
+
+        if (codCard) {
+            codCard.classList.toggle(
+                "selected",
+                method === "cod"
+            );
+        }
+
+        if (codDescription) {
+            codDescription.style.display =
+                method === "cod" ? "block" : "none";
+        }
+
+        const shippingNote = document.getElementById("shipping-note");
+
+        if (shippingNote) {
+            shippingNote.textContent =
+                method === "instapay"
+                    ? "FREE SHIPPING with InstaPay"
+                    : "Cash on Delivery shipping fee applies.";
+        }
+    }
+
+
+    if (instapayOption) {
+        instapayOption.addEventListener("change", updatePayment);
+    }
+
+    if (codOption) {
+        codOption.addEventListener("change", updatePayment);
+    }
+
+
+    form.addEventListener("submit", function (event) {
+
+        customerName.value = (
+            firstName.value.trim() + " " + lastName.value.trim()
+        ).trim();
+
+        if (!customerName.value) {
+            event.preventDefault();
+            alert("Please enter your full name.");
+        }
+
+    });
+
+
+    const applyDiscount = document.getElementById("apply-discount");
+
+    applyDiscount.addEventListener("click", function () {
+
+        const message = document.getElementById("discount-message");
+
+        message.textContent =
+            "Discount codes are not available yet.";
+
+    });
+
+
+    updatePayment();
+
+});
+
+</script>
+
+</body>
 </html>

@@ -1,0 +1,405 @@
+/* =========================================
+   ROXX INTRO SCREEN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #050505;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   MAIN SCREEN
+========================================= */
+
+.intro {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #050505;
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.40)
+        ),
+        var(--intro-background-image);
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    animation: backgroundReveal 1.5s ease forwards;
+}
+
+/* OVERLAY */
+
+.intro::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.10),
+        transparent 35%,
+        transparent 65%,
+        rgba(0, 0, 0, 0.50)
+    );
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* =========================================
+   ROXX LOGO
+========================================= */
+
+.logo-container {
+    width: 220px;
+    height: 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-20px);
+
+    opacity: 0;
+
+    animation: logoReveal 1.3s ease 0.2s forwards;
+}
+
+.logo-container iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: transparent;
+}
+
+/* =========================================
+   NAVIGATION - VERTICAL
+========================================= */
+
+.intro-navigation {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 0;
+
+    opacity: 0;
+
+    animation: navigationReveal 1s ease 0.8s forwards;
+}
+
+.intro-navigation a {
+    position: relative;
+
+    color: #fff;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    transition:
+        opacity 0.3s ease,
+        letter-spacing 0.3s ease;
+}
+
+.intro-navigation a:hover {
+    opacity: 0.65;
+    letter-spacing: 4px;
+}
+
+/* UNDERLINE */
+
+.intro-navigation a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 1px;
+
+    background: #fff;
+
+    transition: width 0.3s ease;
+}
+
+.intro-navigation a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   SOCIAL MEDIA ICONS — CLEAN STYLE
+========================================= */
+
+.intro-social {
+    position: absolute;
+
+    left: 50%;
+    bottom: 53px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    z-index: 3;
+
+    opacity: 0;
+
+    animation: socialReveal 1s ease 1.1s forwards;
+}
+
+.intro-social a {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.intro-social svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.intro-social a:hover {
+    opacity: .55;
+    transform: translateY(-3px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .intro-social {
+        bottom: 53px;
+        gap: 22px;
+    }
+
+    .intro-social a {
+        width: 25px;
+        height: 25px;
+    }
+
+    .intro-social svg {
+        width: 21px;
+        height: 21px;
+    }
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.intro-footer {
+    position: absolute;
+
+    left: 0;
+    bottom: 20px;
+
+    width: 100%;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    z-index: 3;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes backgroundReveal {
+
+    from {
+        opacity: 0.5;
+        transform: scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes logoReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+
+}
+
+@keyframes navigationReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes socialReveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .logo-container {
+        width: 190px;
+        height: 145px;
+    }
+
+    .intro-navigation {
+        gap: 18px;
+    }
+
+    .intro-navigation a {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+    }
+
+    .intro-social {
+        bottom: 53px;
+    }
+
+    .intro-social a {
+        width: 34px;
+        height: 34px;
+    }
+
+    .intro-footer {
+        bottom: 18px;
+        padding: 0 12px;
+
+        font-size: 6px;
+        letter-spacing: 0.7px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .intro-footer span:nth-child(2) {
+        display: none;
+    }
+
+}

@@ -1,0 +1,437 @@
+/* ==================================================
+   ROXX — ABOUT PAGE
+   BLACK & WHITE EDITORIAL EXPERIENCE
+================================================== */
+
+:root {
+    --black: #000;
+    --white: #fff;
+    --gray: #999;
+    --border: rgba(255, 255, 255, .16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.about-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ==================================================
+   HERO
+================================================== */
+
+.about-hero {
+    min-height: 680px;
+    height: 92vh;
+    max-height: 950px;
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-label,
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.about-hero-content {
+    margin: auto 0;
+    padding: 70px 0;
+}
+
+.hero-small {
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-hero h1 {
+    font-size: clamp(65px, 12vw, 165px);
+    font-weight: 900;
+    line-height: .78;
+    letter-spacing: -9px;
+}
+
+.about-hero h1 span,
+.brand-manifesto h2 span,
+.about-manifesto h2 span,
+.about-final h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--white);
+}
+
+.hero-description {
+    max-width: 340px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+.hero-bottom {
+    color: var(--gray);
+    font-size: 9px;
+}
+
+/* ==================================================
+   SECTION INDEX
+================================================== */
+
+.section-index {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ==================================================
+   BRAND STORY
+================================================== */
+
+.brand-story {
+    padding: 110px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.story-content {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 10%;
+    margin-top: 75px;
+    align-items: end;
+}
+
+.story-content h2 {
+    font-size: clamp(48px, 8vw, 105px);
+    line-height: .88;
+    font-weight: 900;
+    letter-spacing: -5px;
+}
+
+.story-content h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--white);
+}
+
+.story-text {
+    max-width: 390px;
+    padding-bottom: 5px;
+}
+
+.story-text p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.story-text p:last-child {
+    color: var(--white);
+    font-weight: 700;
+}
+
+/* ==================================================
+   MANIFESTO
+================================================== */
+
+.about-manifesto {
+    padding: 120px 6%;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-manifesto h2 {
+    font-size: clamp(75px, 14vw, 185px);
+    line-height: .78;
+    font-weight: 900;
+    letter-spacing: -10px;
+    margin: 75px 0;
+}
+
+.about-manifesto > p {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 2.2;
+    letter-spacing: 2px;
+}
+
+/* ==================================================
+   BRAND VALUES
+================================================== */
+
+.brand-values {
+    padding: 110px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 75px;
+}
+
+.value-card {
+    min-height: 210px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+}
+
+.value-card > span {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.value-card h3 {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 45px 0 15px;
+    letter-spacing: 1px;
+}
+
+.value-card p {
+    max-width: 260px;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ==================================================
+   FINAL CTA
+================================================== */
+
+.about-final {
+    min-height: 650px;
+    padding: 100px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-final > p {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.about-final h2 {
+    font-size: clamp(90px, 17vw, 220px);
+    font-weight: 900;
+    line-height: .75;
+    letter-spacing: -12px;
+}
+
+.about-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 45px;
+    margin-top: 65px;
+    padding: 17px 22px;
+    border: 1px solid var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.about-shop-btn span {
+    font-size: 17px;
+}
+
+.about-shop-btn:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.about-footer {
+    min-height: 100px;
+    padding: 30px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.about-footer > a {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-links a,
+.about-footer > span {
+    color: var(--gray);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        min-height: 620px;
+        height: 85vh;
+        padding: 25px 6%;
+    }
+
+    .about-label,
+    .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .about-hero h1 {
+        font-size: clamp(58px, 13vw, 100px);
+        letter-spacing: -5px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        max-width: 280px;
+    }
+
+    .brand-story {
+        padding: 80px 6%;
+    }
+
+    .story-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin-top: 55px;
+    }
+
+    .story-content h2 {
+        font-size: clamp(52px, 12vw, 85px);
+        letter-spacing: -4px;
+    }
+
+    .about-manifesto {
+        min-height: 430px;
+        padding: 85px 6%;
+    }
+
+    .about-manifesto h2 {
+        font-size: clamp(65px, 13vw, 105px);
+        letter-spacing: -5px;
+        margin: 65px 0;
+    }
+
+    .brand-values {
+        padding: 85px 6%;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 50px;
+    }
+
+    .value-card {
+        min-height: 170px;
+    }
+
+    .value-card h3 {
+        margin-top: 30px;
+    }
+
+    .about-final {
+        min-height: 480px;
+        padding: 80px 6%;
+    }
+
+    .about-final h2 {
+        font-size: clamp(85px, 17vw, 130px);
+        letter-spacing: -6px;
+    }
+
+    .about-shop-btn {
+        margin-top: 50px;
+    }
+
+    .about-footer {
+        flex-wrap: wrap;
+        padding: 30px 6%;
+    }
+
+    .footer-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 380px) {
+
+    .about-hero h1 {
+        font-size: 55px;
+    }
+
+    .about-manifesto h2 {
+        font-size: 58px;
+    }
+
+    .about-final h2 {
+        font-size: 78px;
+    }
+
+    .about-footer > a {
+        font-size: 23px;
+    }
+}
