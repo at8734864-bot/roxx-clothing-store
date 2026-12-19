@@ -2442,3 +2442,94 @@ body {
 body.roxx-fullscreen-open {
     overflow: hidden;
 }
+/* =========================================
+   ROXX — MOBILE STABILITY
+========================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.product-page,
+.product-section,
+.product-gallery,
+.product-information {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   ROXX — IMAGE ZOOM
+   ZOOM ON THE IMAGE ITSELF
+========================================= */
+
+.product-main-image {
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.product-main-image img {
+    cursor: zoom-in;
+    transform: scale(1);
+    transform-origin: center center;
+
+    transition:
+        transform .3s ease,
+        opacity .3s ease,
+        filter .3s ease;
+}
+
+.product-main-image img.zoomed {
+    transform: scale(1.65);
+    cursor: zoom-out;
+}
+
+
+/* =========================================
+   ROXX — GALLERY SWIPE
+========================================= */
+
+.gallery-navigation,
+.product-thumbnails {
+    max-width: 100%;
+}
+
+.gallery-arrow {
+    flex-shrink: 0;
+    touch-action: manipulation;
+}
+
+
+/* =========================================
+   ROXX — MOBILE PAGE WIDTH
+========================================= */
+
+@media (max-width: 650px) {
+
+    .product-page {
+        width: 100%;
+        overflow-x: clip;
+    }
+
+    .product-section {
+        width: 100%;
+    }
+
+    .product-main-image {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .product-main-image img.zoomed {
+        transform: scale(1.65);
+    }
+
+}

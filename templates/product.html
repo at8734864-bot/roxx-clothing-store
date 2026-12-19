@@ -21,9 +21,9 @@
         <div class="announcement-bar">
             <div class="announcement-track">
                 <span>NEW COLLECTION AVAILABLE</span>
-                <span>ROXX — FUTURE LAB</span>
+                <span>FREE SHIPPING ON FIRST ORDER</span>
                 <span>NEW COLLECTION AVAILABLE</span>
-                <span>ROXX — FUTURE LAB</span>
+                <span>DISCOUNT 20% OFF ORDER NOW</span>
             </div>
         </div>
 
@@ -545,11 +545,6 @@
                 </div>
 
 
-
-                <div class="product-reference">
-                    ROXX — FUTURE LAB
-                </div>
-
             </div>
 
         </section>
@@ -1008,22 +1003,7 @@
 
     </div>
 
-<!-- ROXX FULLSCREEN IMAGE GALLERY -->
-<div class="roxx-fullscreen-gallery" id="roxxFullscreenGallery">
 
-    <button
-        type="button"
-        class="roxx-fullscreen-close"
-        id="roxxFullscreenClose"
-        aria-label="Close"
-    >×</button>
-
-    <div
-        class="roxx-fullscreen-images"
-        id="roxxFullscreenImages"
-    ></div>
-
-</div>
 
     <!-- FOOTER -->
     <footer class="product-footer">
@@ -1033,9 +1013,7 @@
         </a>
 
 
-        <span>
-            ROXX — FUTURE LAB
-        </span>
+        
 
 
         <div class="footer-links">
@@ -1063,64 +1041,7 @@
 
     document.addEventListener("DOMContentLoaded", function () {
 
-/* =========================================
-   ROXX — FULLSCREEN SCROLL GALLERY
-========================================= */
 
-(() => {
-    const mainImage = document.getElementById("mainProductImage");
-    const galleryData = document.getElementById("productGalleryData");
-
-    const overlay = document.getElementById("roxxFullscreenGallery");
-    const imagesContainer = document.getElementById("roxxFullscreenImages");
-    const closeButton = document.getElementById("roxxFullscreenClose");
-
-    if (!mainImage || !galleryData || !overlay || !imagesContainer || !closeButton) {
-        return;
-    }
-
-    function openFullscreenGallery() {
-        imagesContainer.innerHTML = "";
-
-        const images = [...galleryData.querySelectorAll("[data-image]")]
-            .map(item => item.dataset.image)
-            .filter(Boolean);
-
-        if (!images.length && mainImage.src) {
-            images.push(mainImage.src);
-        }
-
-        images.forEach(src => {
-            const image = document.createElement("img");
-
-            image.src = src;
-            image.alt = "ROXX Product Image";
-            image.loading = "eager";
-
-            imagesContainer.appendChild(image);
-        });
-
-        overlay.classList.add("active");
-        document.body.classList.add("roxx-fullscreen-open");
-        overlay.scrollTop = 0;
-    }
-
-    function closeFullscreenGallery() {
-        overlay.classList.remove("active");
-        document.body.classList.remove("roxx-fullscreen-open");
-    }
-
-    mainImage.addEventListener("click", openFullscreenGallery);
-
-    closeButton.addEventListener("click", closeFullscreenGallery);
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && overlay.classList.contains("active")) {
-            closeFullscreenGallery();
-        }
-    });
-
-})();
         /* =================================================
            PRODUCT GALLERY
         ================================================= */
@@ -1158,12 +1079,37 @@
             Array.from(document.querySelectorAll(".product-thumbnail"));
 
 
-        let currentImageIndex = 0;
+     let currentImageIndex = 0;
 
-        let zoomActive = false;
+let zoomActive = false;
 
-        let touchStartX = 0;
-        let touchStartY = 0;
+let touchStartX = 0;
+let touchStartY = 0;
+
+
+/* =========================================
+   ROXX — INLINE IMAGE ZOOM
+========================================= */
+
+function resetZoom() {
+    zoomActive = false;
+
+    if (mainImage) {
+        mainImage.classList.remove("zoomed");
+    }
+}
+
+if (mainImage) {
+
+    mainImage.addEventListener("click", function () {
+
+        zoomActive = !zoomActive;
+
+        mainImage.classList.toggle("zoomed", zoomActive);
+
+    });
+
+}
 
 
         if (totalNumber) {
@@ -1253,18 +1199,7 @@
 
                 /* Keep active thumbnail visible */
 
-                const activeThumbnail = thumbnails[currentImageIndex];
-
-                if (activeThumbnail) {
-
-                    activeThumbnail.scrollIntoView({
-                        behavior: "smooth",
-                        block: "nearest",
-                        inline: "center"
-                    });
-
-                }
-
+                
             };
 
 
