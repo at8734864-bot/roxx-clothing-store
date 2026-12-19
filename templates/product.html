@@ -794,7 +794,29 @@
 
     </main>
 
+<!-- ROXX FULLSCREEN SCROLL GALLERY -->
 
+<div
+    class="roxx-fullscreen-gallery"
+    id="roxxFullscreenGallery"
+    aria-hidden="true">
+
+    <button
+        type="button"
+        class="roxx-fullscreen-close"
+        id="roxxFullscreenClose"
+        aria-label="Close zoom gallery">
+
+        ×
+
+    </button>
+
+    <div
+        class="roxx-fullscreen-images"
+        id="roxxFullscreenImages">
+    </div>
+
+</div>
 
     <!-- SIZE GUIDE MODAL -->
     <div
@@ -1088,7 +1110,7 @@ let touchStartY = 0;
 
 
 /* =========================================
-   ROXX — INLINE IMAGE ZOOM
+   ROXX — FULLSCREEN SCROLL GALLERY
 ========================================= */
 
 function resetZoom() {
@@ -1099,17 +1121,65 @@ function resetZoom() {
     }
 }
 
-if (mainImage) {
+const zoomGallery = document.getElementById("roxxFullscreenGallery");
+const zoomImages = document.getElementById("roxxFullscreenImages");
+const zoomClose = document.getElementById("roxxFullscreenClose");
 
-    mainImage.addEventListener("click", function () {
+let savedPageScroll = 0;
 
-        zoomActive = !zoomActive;
+function openZoomGallery() {
 
-        mainImage.classList.toggle("zoomed", zoomActive);
+    if (!zoomGallery || !zoomImages || galleryData.length === 0) {
+        return;
+    }
+
+    savedPageScroll = window.scrollY;
+
+    zoomImages.innerHTML = "";
+
+    galleryData.forEach((item, index) => {
+
+        const image = document.createElement("img");
+
+        image.src = item.src;
+        image.alt = document.title.replace(" | ROXX", "") + " image " + (index + 1);
+        image.draggable = false;
+
+        zoomImages.appendChild(image);
 
     });
 
+    zoomGallery.classList.add("active");
+    zoomGallery.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("roxx-fullscreen-open");
+
+    zoomGallery.scrollTop = 0;
 }
+
+function closeZoomGallery() {
+
+    if (!zoomGallery) return;
+
+    zoomGallery.classList.remove("active");
+    zoomGallery.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("roxx-fullscreen-open");
+
+    window.scrollTo(0, savedPageScroll);
+}
+
+mainImage?.addEventListener("click", openZoomGallery);
+
+zoomClose?.addEventListener("click", closeZoomGallery);
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeZoomGallery();
+    }
+
+});
 
 
         if (totalNumber) {

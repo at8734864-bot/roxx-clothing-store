@@ -2385,22 +2385,34 @@ body {
 } }
 /* =========================================
    ROXX — FULLSCREEN SCROLL GALLERY
+   TRANSPARENT PAGE BACKGROUND
 ========================================= */
 
 .product-main-image {
     cursor: zoom-in;
 }
 
-/* Fullscreen overlay */
 .roxx-fullscreen-gallery {
     position: fixed;
     inset: 0;
+
     z-index: 99999;
+
     display: none;
+
+    width: 100%;
+    height: 100%;
+
     overflow-y: auto;
-    background: #050505;
+    overflow-x: hidden;
+
+    /* Show the original product page behind */
+    background: transparent;
+
     scrollbar-width: thin;
-    scrollbar-color: #555 #050505;
+    scrollbar-color: rgba(255,255,255,.5) transparent;
+
+    overscroll-behavior: contain;
 }
 
 .roxx-fullscreen-gallery.active {
@@ -2409,6 +2421,7 @@ body {
 
 .roxx-fullscreen-images {
     width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2416,31 +2429,67 @@ body {
 
 .roxx-fullscreen-images img {
     display: block;
+
     width: 100%;
     height: auto;
+
     max-width: 100%;
+
     object-fit: contain;
+
+    flex-shrink: 0;
 }
 
-/* Red close button */
+/* CLOSE BUTTON */
+
 .roxx-fullscreen-close {
     position: fixed;
+
     top: 20px;
     right: 25px;
+
     z-index: 100000;
+
     width: 42px;
     height: 42px;
+
     border: none;
     background: transparent;
+
     color: #ff2222;
+
     font-size: 38px;
     font-weight: 400;
     line-height: 1;
+
     cursor: pointer;
 }
 
+/* LOCK BACKGROUND PAGE SCROLL */
+
 body.roxx-fullscreen-open {
     overflow: hidden;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .roxx-fullscreen-close {
+        top: 12px;
+        right: 15px;
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 34px;
+    }
+
+    .roxx-fullscreen-images img {
+        width: 100%;
+        height: auto;
+    }
+
 }
 /* =========================================
    ROXX — MOBILE STABILITY
