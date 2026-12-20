@@ -84,10 +84,7 @@ def _roxx_image(path):
 
 def _roxx_image_has_transparency(path):
     """
-    Checks whether a local product image contains
-    actual transparent pixels.
-
-    File extension is not used to determine transparency.
+    Detects actual transparent pixels in local or remote images.
     """
 
     if not path:
@@ -95,57 +92,62 @@ def _roxx_image_has_transparency(path):
 
     path = str(path).replace("\\", "/")
 
-    # External images cannot be checked locally.
-    if path.startswith(("http://", "https://", "//")):
-        return False
-
-    # Remove URL-style prefixes.
-    path = path.removeprefix("/static/")
-    path = path.removeprefix("static/")
-    path = path.lstrip("/")
-
-    static_folder = os.path.abspath(app.static_folder)
-
-    image_path = os.path.abspath(
-        os.path.join(static_folder, path)
-    )
-
-    # Prevent access outside the static directory.
     try:
-        if os.path.commonpath(
-            [static_folder, image_path]
-        ) != static_folder:
-            return False
-    except ValueError:
-        return False
+        if path.startswith(("http://", "https://")):
+            import requests
+            from io import BytesIO
 
-    if not os.path.isfile(image_path):
-        return False
+            response = requests.get(
+                path,
+                timeout=10
+            )
+            response.raise_for_status()
 
-    try:
-        with Image.open(image_path) as image:
+            image_source = BytesIO(response.content)
 
-            # Images with no alpha channel are opaque.
-            if "A" not in image.getbands() and "transparency" not in image.info:
+        else:
+            path = path.removeprefix("/static/")
+            path = path.removeprefix("static/")
+            path = path.lstrip("/")
+
+            static_folder = os.path.abspath(app.static_folder)
+
+            image_path = os.path.abspath(
+                os.path.join(static_folder, path)
+            )
+
+            if os.path.commonpath(
+                [static_folder, image_path]
+            ) != static_folder:
                 return False
 
-            rgba_image = image.convert("RGBA")
+            if not os.path.isfile(image_path):
+                return False
 
-            alpha = rgba_image.getchannel("A")
+            image_source = image_path
+
+        with Image.open(image_source) as image:
+
+            if (
+                "A" not in image.getbands()
+                and "transparency" not in image.info
+            ):
+                return False
+
+            alpha = image.convert("RGBA").getchannel("A")
 
             minimum_alpha, maximum_alpha = alpha.getextrema()
 
-            # At least one pixel must be genuinely transparent.
             return minimum_alpha < 255
 
     except Exception:
         app.logger.exception(
             "Could not inspect image transparency: %s",
-            image_path
+            path
         )
 
         return False
-
+    
 def _roxx_product_dict(product):
 
     gallery_images = []
@@ -1466,11 +1468,14 @@ def admin_product_image_delete(product_id, image_id):
             "message": "Unauthorized"
         }), 401
 
+    from urllib.parse import urlparse
+    import cloudinary
+    import cloudinary.uploader
+
     from database.models import Product, ProductImage
 
     product = Product.query.get_or_404(product_id)
 
-    # Make sure the image belongs to this product
     image = ProductImage.query.filter_by(
         id=image_id,
         product_id=product_id
@@ -1484,54 +1489,146 @@ def admin_product_image_delete(product_id, image_id):
 
     image_path = image.image_path
 
-    # Check whether this image is the main product image
-    is_main_image = product.main_image == image_path or image.is_primary
+    is_cloudinary = (
+        image_path.startswith("https://res.cloudinary.com/")
+        or image_path.startswith("http://res.cloudinary.com/")
+    )
 
-    # Find another image to become the primary image
+    is_main_image = (
+        product.main_image == image_path
+        or image.is_primary
+    )
+
+    remaining_images = []
+
     if is_main_image:
         remaining_images = ProductImage.query.filter(
             ProductImage.product_id == product_id,
             ProductImage.id != image_id
-        ).order_by(ProductImage.sort_order.asc()).all()
+        ).order_by(
+            ProductImage.sort_order.asc()
+        ).all()
 
+    shared_image = ProductImage.query.filter(
+        ProductImage.image_path == image_path,
+        ProductImage.id != image_id
+    ).first()
+
+    shared_main_image = Product.query.filter(
+        Product.main_image == image_path,
+        Product.id != product_id
+    ).first()
+
+    # Delete the Cloudinary image if it is not shared.
+    if is_cloudinary and not shared_image and not shared_main_image:
+
+        try:
+            cloudinary.config(
+                cloud_name=os.environ.get("CLOUDINARY_CLOUD_NAME"),
+                api_key=os.environ.get("CLOUDINARY_API_KEY"),
+                api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
+                secure=True
+            )
+
+            parsed_url = urlparse(image_path)
+            upload_marker = "/image/upload/"
+
+            if upload_marker not in parsed_url.path:
+                raise ValueError("Invalid Cloudinary image URL.")
+
+            public_id = parsed_url.path.split(
+                upload_marker, 1
+            )[1]
+
+            # Remove Cloudinary version prefix.
+            public_id = re.sub(
+                r"^v\d+/",
+                "",
+                public_id
+            )
+
+            # Remove the file extension.
+            public_id = re.sub(
+                r"\.[^./]+$",
+                "",
+                public_id
+            )
+
+            result = cloudinary.uploader.destroy(
+                public_id,
+                resource_type="image",
+                invalidate=True
+            )
+
+            if result.get("result") not in ("ok", "not found"):
+                raise RuntimeError(
+                    "Cloudinary could not delete the image."
+                )
+
+        except Exception:
+            app.logger.exception(
+                "Cloudinary image deletion failed"
+            )
+
+            return jsonify({
+                "success": False,
+                "message": "Could not delete image from Cloudinary."
+            }), 500
+
+    # Update the main image.
+    if is_main_image:
         if remaining_images:
             for remaining_image in remaining_images:
                 remaining_image.is_primary = False
 
             remaining_images[0].is_primary = True
             product.main_image = remaining_images[0].image_path
-
         else:
             product.main_image = None
 
-    # Check whether another image record uses the same file
-    shared_image = ProductImage.query.filter(
-        ProductImage.image_path == image_path,
-        ProductImage.id != image_id
-    ).first()
-
-    # Check whether another product uses it as its main image
-    shared_main_image = Product.query.filter(
-        Product.main_image == image_path,
-        Product.id != product_id
-    ).first()
-
-    # Delete only the selected image record
+    # Remove the database record.
     db.session.delete(image)
-    db.session.commit()
 
-    # Delete the physical file only if nobody else uses it
-    if not shared_image and not shared_main_image:
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        app.logger.exception("Product image database deletion failed")
+
+        return jsonify({
+            "success": False,
+            "message": "Could not delete image record."
+        }), 500
+
+    # Delete old local image files when they are not shared.
+    if (
+        not is_cloudinary
+        and not shared_image
+        and not shared_main_image
+    ):
+
+        local_path = image_path.replace("\\", "/")
+        local_path = local_path.removeprefix("/static/")
+        local_path = local_path.removeprefix("static/")
+        local_path = local_path.lstrip("/")
 
         static_folder = os.path.abspath(app.static_folder)
         file_path = os.path.abspath(
-            os.path.join(static_folder, image_path)
+            os.path.join(static_folder, local_path)
         )
 
-        # Prevent paths outside the static folder
-        if os.path.commonpath([static_folder, file_path]) == static_folder:
-            if os.path.isfile(file_path):
-                os.remove(file_path)
+        try:
+            if os.path.commonpath(
+                [static_folder, file_path]
+            ) == static_folder:
+
+                if os.path.isfile(file_path):
+                    os.remove(file_path)
+
+        except (ValueError, OSError):
+            app.logger.exception(
+                "Could not remove local product image"
+            )
 
     return jsonify({
         "success": True,
@@ -1544,24 +1641,36 @@ def admin_product_image_delete(product_id, image_id):
 # ==================================================
 
 def _save_product_images(product, files):
+    import cloudinary
+    import cloudinary.uploader
+
     from database.models import ProductImage
 
-    upload_dir = os.path.join(
-        app.root_path,
-        "static",
-        "images",
-        "products"
+    # Configure Cloudinary from environment variables.
+    cloudinary.config(
+        cloud_name=os.environ.get("CLOUDINARY_CLOUD_NAME"),
+        api_key=os.environ.get("CLOUDINARY_API_KEY"),
+        api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
+        secure=True
     )
 
-    os.makedirs(upload_dir, exist_ok=True)
+    # Ignore empty file inputs.
+    files = [
+        file for file in files
+        if file and file.filename
+    ]
 
-    allowed = {
-        "png",
-        "jpg",
-        "jpeg",
-        "webp",
-        "gif"
-    }
+    if not files:
+        return
+
+    if not all([
+        os.environ.get("CLOUDINARY_CLOUD_NAME"),
+        os.environ.get("CLOUDINARY_API_KEY"),
+        os.environ.get("CLOUDINARY_API_SECRET")
+    ]):
+        raise RuntimeError("Cloudinary configuration is incomplete.")
+
+    allowed = {"png", "jpg", "jpeg", "webp", "gif"}
 
     existing_orders = [
         image.sort_order or 0
@@ -1569,13 +1678,9 @@ def _save_product_images(product, files):
     ]
 
     next_order = max(existing_orders, default=-1) + 1
-
     has_main_image = bool(product.main_image)
 
     for file in files:
-
-        if not file or not file.filename:
-            continue
 
         safe_name = secure_filename(file.filename)
 
@@ -1585,15 +1690,34 @@ def _save_product_images(product, files):
         )
 
         if extension not in allowed:
-            continue
+            raise ValueError(
+                f"Unsupported image format: {extension}"
+            )
 
-        filename = f"{uuid.uuid4().hex}.{extension}"
+        # Verify actual image content.
+        try:
+            file.stream.seek(0)
 
-        file.save(
-            os.path.join(upload_dir, filename)
+            with Image.open(file.stream) as uploaded_image:
+                uploaded_image.verify()
+
+            file.stream.seek(0)
+
+        except Exception:
+            raise ValueError(
+                f"Invalid image file: {safe_name}"
+            )
+
+        # Upload to Cloudinary.
+        result = cloudinary.uploader.upload(
+            file.stream,
+            folder="roxx/products",
+            resource_type="image",
+            unique_filename=True,
+            overwrite=False
         )
 
-        image_path = f"images/products/{filename}"
+        image_path = result["secure_url"]
 
         is_primary = not has_main_image
 
